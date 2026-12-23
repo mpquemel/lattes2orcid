@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Lattes2Orcid</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }
+h1, h2, h3 { color: #2c3e50; }
+code { background: #f8f8f8; padding: 2px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>Lattes2Orcid</h1>
+<h2>Visão Geral</h2>
+<p>O Lattes2Orcid converte um XML do Currículo Lattes (CNPq) em três arquivos que ajudam a importar os dados do pesquisador para o ORCID:</p>
+<ul>
+<li><strong>.bib das publicações</strong> — BibTeX com as produções bibliográficas, para importar no ORCID Works (Works → Add → Add BibTeX).</li>
+<li><strong>.xml das afiliações</strong> — XML ORCID 3.0 com formação acadêmica e atuação profissional, para uso com a API do ORCID ou como referência.</li>
+<li><strong>.html de guia</strong> — guia HTML acessível com os dados de Education e Employment para preencher manualmente.</li>
+</ul>
+<p>O objetivo principal é separar publicações de afiliações, evitando que entradas do Lattes apareçam como "outros trabalhos" no ORCID.</p>
+
+<h2>Uso</h2>
+<ol>
+<li>Exporte o XML do seu Currículo Lattes na plataforma Lattes do CNPq.</li>
+<li>Pressione <strong>NVDA+Shift+Alt+L</strong> (o comando também aparece no diálogo "Definir Gestos" do NVDA, na categoria "Lattes2Orcid").</li>
+<li>Selecione o arquivo XML.</li>
+<li>Três arquivos são criados na mesma pasta do XML; um relatório anuncia o número de publicações e afiliações e pergunta se você quer abrir a pasta.</li>
+</ol>
+
+<h2>O que é convertido</h2>
+<h3>Publicações (BibTeX)</h3>
+<p>Artigos em periódicos (@article), trabalhos em eventos (@inproceedings), capítulos de livros (@incollection), livros (@book), textos em jornais/revistas (@article) e dissertações/teses (@mastersthesis/@phdthesis).</p>
+<h3>Formação e Atuação</h3>
+<p>Graduação, especialização, mestrado, doutorado, pós-doutorado e mestrado profissional; atuação profissional. Os dados aparecem no guia HTML para entrada manual.</p>
+
+<h2>Limitações</h2>
+<ul>
+<li>A interface web do ORCID não aceita importação de XML para Education/Employment; use o guia HTML para preencher manualmente (ou o XML com a API do ORCID).</li>
+<li>Apenas produções bibliográficas são convertidas para BibTeX; produções técnicas não são incluídas.</li>
+<li>Os arquivos são gravados na mesma pasta do XML (é necessário permissão de escrita).</li>
+</ul>
+
+<h2>Requisitos</h2>
+<ul>
+<li>NVDA 2026.1 ou superior</li>
+<li>Python 3.13 (incluído no NVDA)</li>
+</ul>
+
+<h2>Versão</h2>
+<p>1.0.0</p>
+
+<h2>Autor</h2>
+<p>Melhym Quemel</p>
+
+<h2>Licença</h2>
+<p>GPL 2.0</p>
+</body>
+</html>

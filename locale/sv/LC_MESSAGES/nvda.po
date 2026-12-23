@@ -1,0 +1,315 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: lattes2orcid 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: Melhym Quemel <mpquemel@gmail.com>\n"
+"Language: sv\n"
+"Language-Team: sv <sv@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: globalPlugins/lattes2orcid/__init__.py:445
+#: globalPlugins/lattes2orcid/__init__.py:496
+msgid "Specialization"
+msgstr "Specialisering"
+
+#: globalPlugins/lattes2orcid/__init__.py:996
+msgid ""
+"Converts a Lattes XML curriculum into ORCID files (BibTeX, XML and HTML "
+"guide)."
+msgstr ""
+"Konverterar ett Lattes XML-CV till ORCID-filer (BibTeX, XML och HTML-"
+"guide)."
+
+#: globalPlugins/lattes2orcid/__init__.py:997
+msgid "Lattes2Orcid"
+msgstr "Lattes2Orcid"
+
+#: globalPlugins/lattes2orcid/__init__.py:1029
+msgid "Converting Lattes to ORCID..."
+msgstr "Konverterar Lattes till ORCID..."
+
+#: globalPlugins/lattes2orcid/__init__.py:442
+msgid "Undergraduate"
+msgstr "Grundutbildning"
+
+#: globalPlugins/lattes2orcid/__init__.py:448
+msgid "Master"
+msgstr "Masterexamen"
+
+#: globalPlugins/lattes2orcid/__init__.py:451
+msgid "Doctorate"
+msgstr "Doktorsexamen"
+
+#: globalPlugins/lattes2orcid/__init__.py:454
+msgid "Postdoctoral"
+msgstr "Postdoktor"
+
+#: globalPlugins/lattes2orcid/__init__.py:457
+msgid "Professional Master"
+msgstr "Yrkesmaster"
+
+#: globalPlugins/lattes2orcid/__init__.py:1006
+#: globalPlugins/lattes2orcid/__init__.py:1027
+msgid "Cannot write to disk in this mode."
+msgstr "Kan inte skriva till disk i det här läget."
+
+#: globalPlugins/lattes2orcid/__init__.py:1060
+#, python-brace-format
+msgid ""
+"Lattes2Orcid completed successfully!\n"
+"\n"
+"Publications (BibTeX): {n_pubs} entries\n"
+"  File: {bib_path}\n"
+"  Import in ORCID: Works -> Add -> Add BibTeX\n"
+"\n"
+"Affiliations (ORCID XML): {n_affil} entries\n"
+"  Educations: {edu}\n"
+"  Employments: {emp}\n"
+"  File: {xml_out}\n"
+"\n"
+"HTML guide: {html_path}\n"
+"\n"
+"Do you want to open the folder with the files?"
+msgstr ""
+"Lattes2Orcid slutfördes utan fel!\n"
+"\n"
+"Publikationer (BibTeX): {n_pubs} poster\n"
+"  Fil: {bib_path}\n"
+"  Importera i ORCID: Works -> Add -> Add BibTeX\n"
+"\n"
+"Affilieringar (ORCID XML): {n_affil} poster\n"
+"  Utbildningar: {edu}\n"
+"  Anställningar: {emp}\n"
+"  Fil: {xml_out}\n"
+"\n"
+"HTML-guide: {html_path}\n"
+"\n"
+"Vill du öppna mappen med filerna?"
+
+#: globalPlugins/lattes2orcid/__init__.py:470
+#, python-brace-format
+msgid "{level} in {course}"
+msgstr "{level} inom {course}"
+
+#: globalPlugins/lattes2orcid/__init__.py:496
+#, python-brace-format
+msgid "Specialization in {course}"
+msgstr "Specialisering inom {course}"
+
+#: globalPlugins/lattes2orcid/__init__.py:530
+msgid "Institutional affiliation"
+msgstr "Institutionell affiliering"
+
+#: globalPlugins/lattes2orcid/__init__.py:881
+#: globalPlugins/lattes2orcid/__init__.py:895
+msgid "ORCID guide - Lattes data"
+msgstr "ORCID-guide - Lattes-data"
+
+#: globalPlugins/lattes2orcid/__init__.py:903
+msgid "Instructions"
+msgstr "Instruktioner"
+
+#: globalPlugins/lattes2orcid/__init__.py:904
+msgid ""
+"This guide contains the education and employment data extracted from "
+"Lattes."
+msgstr ""
+"Den här guiden innehåller utbildnings- och anställningsuppgifter som "
+"hämtats från Lattes."
+
+#: globalPlugins/lattes2orcid/__init__.py:905
+msgid ""
+"Use this data to manually fill the Education and Employment sections in "
+"ORCID."
+msgstr ""
+"Använd dessa uppgifter för att manuellt fylla i avsnitten Education och "
+"Employment i ORCID."
+
+#: globalPlugins/lattes2orcid/__init__.py:1014
+msgid "Select the Lattes XML file"
+msgstr "Välj Lattes XML-fil"
+
+#: globalPlugins/lattes2orcid/__init__.py:1036
+msgid "No entries found in the XML."
+msgstr "Inga poster hittades i XML-filen."
+
+#: globalPlugins/lattes2orcid/__init__.py:1056
+msgid "Conversion error. Check the log."
+msgstr "Konverteringsfel. Kontrollera loggen."
+
+#: globalPlugins/lattes2orcid/__init__.py:1100
+#, python-brace-format
+msgid "Completed: {n_pubs} publications, {n_affil} affiliations."
+msgstr "Slutfört: {n_pubs} publikationer, {n_affil} affilieringar."
+
+#: globalPlugins/lattes2orcid/__init__.py:477
+#: globalPlugins/lattes2orcid/__init__.py:499
+#: globalPlugins/lattes2orcid/__init__.py:533
+msgid "Institution not informed"
+msgstr "Institution ej angiven"
+
+#: globalPlugins/lattes2orcid/__init__.py:897
+msgid "Researcher:"
+msgstr "Forskare:"
+
+#: globalPlugins/lattes2orcid/__init__.py:899
+msgid "ORCID:"
+msgstr "ORCID:"
+
+#: globalPlugins/lattes2orcid/__init__.py:912
+msgid "Education and Qualifications"
+msgstr "Utbildning och kvalifikationer"
+
+#: globalPlugins/lattes2orcid/__init__.py:913
+msgid "For each entry below, go to ORCID -> Education -> Add manually."
+msgstr "För varje post nedan, gå till ORCID -> Education -> Add manually."
+
+#: globalPlugins/lattes2orcid/__init__.py:933
+msgid "Employment"
+msgstr "Anställning"
+
+#: globalPlugins/lattes2orcid/__init__.py:934
+msgid "For each entry below, go to ORCID -> Employment -> Add manually."
+msgstr "För varje post nedan, gå till ORCID -> Employment -> Add manually."
+
+#: globalPlugins/lattes2orcid/__init__.py:952
+msgid "Publications (import via BibTeX)"
+msgstr "Publikationer (importera via BibTeX)"
+
+#: globalPlugins/lattes2orcid/__init__.py:971
+msgid "Warnings"
+msgstr "Varningar"
+
+#: globalPlugins/lattes2orcid/__init__.py:1015
+msgid "Lattes XML (*.xml)|*.xml"
+msgstr "Lattes XML (*.xml)|*.xml"
+
+#: globalPlugins/lattes2orcid/__init__.py:1084
+#: globalPlugins/lattes2orcid/__init__.py:1090
+msgid "Lattes2Orcid - Report"
+msgstr "Lattes2Orcid - Rapport"
+
+#: globalPlugins/lattes2orcid/__init__.py:394
+#, python-brace-format
+msgid "XML error: {error}"
+msgstr "XML-fel: {error}"
+
+#: globalPlugins/lattes2orcid/__init__.py:588
+#: globalPlugins/lattes2orcid/__init__.py:626
+#: globalPlugins/lattes2orcid/__init__.py:667
+#: globalPlugins/lattes2orcid/__init__.py:703
+#: globalPlugins/lattes2orcid/__init__.py:738
+#: globalPlugins/lattes2orcid/__init__.py:780
+msgid "No title"
+msgstr "Ingen titel"
+
+#: globalPlugins/lattes2orcid/__init__.py:906
+#, python-brace-format
+msgid "The file {bib} contains only publications for BibTeX import."
+msgstr "Filen {bib} innehåller endast publikationer för BibTeX-import."
+
+#: globalPlugins/lattes2orcid/__init__.py:907
+#, python-brace-format
+msgid "In ORCID: Works -> Add -> Add BibTeX -> select {bib}"
+msgstr "I ORCID: Works -> Add -> Add BibTeX -> välj {bib}"
+
+#: globalPlugins/lattes2orcid/__init__.py:958
+msgid "Type:"
+msgstr "Typ:"
+
+#: globalPlugins/lattes2orcid/__init__.py:918
+#: globalPlugins/lattes2orcid/__init__.py:939
+msgid "Organization:"
+msgstr "Organisation:"
+
+#: globalPlugins/lattes2orcid/__init__.py:920
+msgid "Department:"
+msgstr "Avdelning:"
+
+#: globalPlugins/lattes2orcid/__init__.py:922
+msgid "Degree/Role:"
+msgstr "Examen/roll:"
+
+#: globalPlugins/lattes2orcid/__init__.py:924
+#: globalPlugins/lattes2orcid/__init__.py:943
+msgid "Start:"
+msgstr "Start:"
+
+#: globalPlugins/lattes2orcid/__init__.py:926
+#: globalPlugins/lattes2orcid/__init__.py:928
+#: globalPlugins/lattes2orcid/__init__.py:945
+#: globalPlugins/lattes2orcid/__init__.py:947
+msgid "End:"
+msgstr "Slut:"
+
+#: globalPlugins/lattes2orcid/__init__.py:928
+msgid "(in progress)"
+msgstr "(pågående)"
+
+#: globalPlugins/lattes2orcid/__init__.py:941
+msgid "Role:"
+msgstr "Roll:"
+
+#: globalPlugins/lattes2orcid/__init__.py:947
+msgid "(current)"
+msgstr "(nuvarande)"
+
+#: globalPlugins/lattes2orcid/__init__.py:953
+#, python-brace-format
+msgid "Total: {n} publications."
+msgstr "Totalt: {n} publikationer."
+
+#: globalPlugins/lattes2orcid/__init__.py:954
+#, python-brace-format
+msgid "Import the file {bib} in ORCID via Works -> Add BibTeX."
+msgstr "Importera filen {bib} i ORCID via Works -> Add BibTeX."
+
+#: globalPlugins/lattes2orcid/__init__.py:960
+msgid "Year:"
+msgstr "År:"
+
+#: globalPlugins/lattes2orcid/__init__.py:962
+msgid "Journal:"
+msgstr "Tidskrift:"
+
+#: globalPlugins/lattes2orcid/__init__.py:964
+msgid "DOI:"
+msgstr "DOI:"
+
+#: globalPlugins/lattes2orcid/__init__.py:966
+msgid "Authors:"
+msgstr "Författare:"
+
+#: globalPlugins/lattes2orcid/__init__.py:408
+#, python-brace-format
+msgid "Encoding fallback error: {error}"
+msgstr "Fel vid alternativ teckenkodning: {error}"
+
+#: globalPlugins/lattes2orcid/__init__.py:710
+#, python-brace-format
+msgid "ISBN: {isbn}"
+msgstr "ISBN: {isbn}"
+
+#: globalPlugins/lattes2orcid/__init__.py:743
+#, python-brace-format
+msgid "Date: {date}"
+msgstr "Datum: {date}"
+
+#: globalPlugins/lattes2orcid/__init__.py:786
+#, python-brace-format
+msgid "Nature: {nature}"
+msgstr "Karaktär: {nature}"
+
+#: globalPlugins/lattes2orcid/__init__.py:916
+#: globalPlugins/lattes2orcid/__init__.py:937
+#, python-brace-format
+msgid "Entry {n}: {title}"
+msgstr "Post {n}: {title}"
+

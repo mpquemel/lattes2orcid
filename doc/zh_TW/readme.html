@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattes2Orcid — 使用手冊</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">跳至主要內容</a>
+
+    <header role="banner">
+        <h1>Lattes2Orcid — 使用手冊</h1>
+    </header>
+
+    <nav role="navigation" aria-label="目錄">
+        <h2>目錄</h2>
+        <ul>
+            <li><a href="#1-說明">1. 說明</a></li>
+            <li><a href="#2-系統需求">2. 系統需求</a></li>
+            <li><a href="#3-安裝">3. 安裝</a></li>
+            <li><a href="#4-指令與鍵盤快速鍵">4. 指令與鍵盤快速鍵</a></li>
+            <li><a href="#5-逐步使用說明">5. 逐步使用說明</a></li>
+            <li><a href="#6-設定">6. 設定</a></li>
+            <li><a href="#7-隱私權">7. 隱私權</a></li>
+            <li><a href="#8-疑難排解">8. 疑難排解</a></li>
+            <li><a href="#9-版本歷程">9. 版本歷程</a></li>
+            <li><a href="#10-授權條款">10. 授權條款</a></li>
+            <li><a href="#11-致謝">11. 致謝</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>版本 1.0.0</strong> · 作者：<strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/lattes2orcid">專案頁面</a></p>
+<h2 id="1-說明">1. 說明</h2>
+<p><strong>Lattes2Orcid</strong>（<code>lattes2orcid</code>）可將 <strong>Lattes Curriculum</strong>（巴西 CNPq）的 XML 檔案轉換為三個檔案，協助將研究人員的資料匯入 <strong>ORCID</strong>：</p>
+<ol>
+<li><strong>包含出版品的 BibTeX（<code>.bib</code>）檔案</strong> — 用於匯入至 ORCID <strong>Works</strong>（Works → Add → Add BibTeX）。此檔案僅包含書目出版品。</li>
+<li><strong>ORCID 3.0 XML</strong>，包含學歷與專業經歷 — 可搭配 ORCID API 使用，或作為結構化參考資料。</li>
+<li><strong>無障礙 HTML 指南</strong> — 整理好可直接手動填入 ORCID 的 Education 與 Employment 資料，並採用標題結構，方便使用 NVDA 的 <strong>H</strong>、<strong>K</strong> 與方向鍵閱讀。</li>
+</ol>
+<p>主要目的是將<strong>出版品</strong>與<strong>所屬機構經歷</strong>分開，避免 Lattes 項目在 ORCID 中常被歸類為「其他著作」的問題。</p>
+<h2 id="2-系統需求">2. 系統需求</h2>
+<ul>
+<li><strong>NVDA 2026.1 或更新版本</strong>（Python 3.13，64-bit）。</li>
+<li><strong>Windows 10 或更新版本</strong>。</li>
+<li><strong>您的 Lattes Curriculum XML 匯出檔</strong>（從 CNPq Lattes 平台下載）。</li>
+<li>XML 檔案所在資料夾的寫入權限（三個輸出檔案將建立於同一資料夾中）。</li>
+<li><strong>不需要網際網路連線。</strong></li>
+</ul>
+<h2 id="3-安裝">3. 安裝</h2>
+<ol>
+<li>下載 <code>lattes2orcid-1.0.0.nvda-addon</code> 安裝套件。</li>
+<li>直接開啟該檔案，或前往 <strong>NVDA 功能表 → 工具 → 附加元件商店 → 從外部來源安裝</strong>，並選取剛下載的檔案。</li>
+<li>確認安裝提示，並在系統詢問時重新啟動 NVDA。</li>
+<li>按下 <strong>NVDA+Shift+Alt+L</strong> 即可開始使用。</li>
+</ol>
+<p>若日後要移除：<strong>NVDA 功能表 → 工具 → 附加元件商店 → 已安裝的附加元件 → Lattes2Orcid → 移除</strong>。</p>
+<h2 id="4-指令與鍵盤快速鍵">4. 指令與鍵盤快速鍵</h2>
+<table>
+<thead>
+<tr>
+<th>快速鍵</th>
+<th>類別</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Alt+L</strong></td>
+<td>Lattes2Orcid</td>
+<td>開啟檔案選擇視窗，以選取 Lattes XML 檔案。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>備註：</strong> 在舊版本中，快速鍵為 <strong>NVDA+L</strong>，但該按鍵在 NVDA <em>Laptop</em> 鍵盤配置中是朗讀目前行的內建指令。為避免衝突，快速鍵已變更為 <strong>NVDA+Shift+Alt+L</strong>。您可以在 <strong>NVDA 功能表 → 偏好設定 → 輸入手勢 → Lattes2Orcid</strong> 中自訂其他手勢。</p>
+</blockquote>
+<h2 id="5-逐步使用說明">5. 逐步使用說明</h2>
+<ol>
+<li>從 CNPq Lattes 平台匯出您的 Lattes Curriculum XML 檔案並儲存到電腦中（例如 <code>4629884576807167.xml</code>）。</li>
+<li>按下 <strong>NVDA+Shift+Alt+L</strong>。此時會開啟檔案選擇對話方塊。</li>
+<li>選取該 XML 檔案並按下 <strong>Enter</strong>。</li>
+<li>附加元件會報讀 <code>正在將 Lattes 轉換為 ORCID...</code> 並在背景執行轉換。</li>
+<li>完成後，會在 <strong>XML 檔案所在的相同資料夾</strong>中建立三個檔案：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>檔案</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;檔名&gt;_publicacoes.bib</code></td>
+<td>包含出版品的 BibTeX 檔案（匯入至 ORCID Works）</td>
+</tr>
+<tr>
+<td><code>&lt;檔名&gt;_orcid_afiliacoes.xml</code></td>
+<td>包含 Education 與 Employment 的 ORCID 3.0 XML</td>
+</tr>
+<tr>
+<td><code>&lt;檔名&gt;_guia_orcid.html</code></td>
+<td>供手動填寫使用的無障礙 HTML 指南</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>NVDA 會報讀 <code>完成：N 筆出版品，M 筆所屬機構經歷。</code>，並顯示包含項目數量與各檔案路徑的報告，同時詢問是否要開啟該資料夾。選擇<strong>是</strong>即可在 Windows 檔案總管中開啟。</li>
+</ol>
+<h3 id="51-實際履歷範例">5.1 實際履歷範例</h3>
+<p>以 XML 檔案 <code>4629884576807167.xml</code>（7 筆出版品、6 筆學歷項目與 8 筆經歷項目）為例，附加元件會建立：</p>
+<ul>
+<li><code>4629884576807167_publicacoes.bib</code> — 7 筆 BibTeX 項目（<code>@article</code>、<code>@inproceedings</code>、<code>@incollection</code>、<code>@mastersthesis</code>……）；</li>
+<li><code>4629884576807167_orcid_afiliacoes.xml</code> — 6 筆學歷項目與 8 筆經歷項目；</li>
+<li><code>4629884576807167_guia_orcid.html</code> — 包含相同資料的指南。</li>
+</ul>
+<blockquote>
+<p><strong>提示：</strong> HTML 指南中會註明對應的 <code>.bib</code> 檔案名稱（例如 <code>4629884576807167_publicacoes.bib</code>），讓您在 ORCID 中選取檔案時不會混淆。</p>
+</blockquote>
+<h3 id="52-轉換為-bibtex-的內容">5.2 轉換為 BibTeX 的內容</h3>
+<table>
+<thead>
+<tr>
+<th>Lattes 出版品類型</th>
+<th>BibTeX 類型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>期刊論文</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>研討會論文（論文集）</td>
+<td><code>@inproceedings</code></td>
+</tr>
+<tr>
+<td>專書章節</td>
+<td><code>@incollection</code></td>
+</tr>
+<tr>
+<td>專書</td>
+<td><code>@book</code></td>
+</tr>
+<tr>
+<td>報紙／雜誌文章</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>博士論文／碩士論文</td>
+<td><code>@phdthesis</code> / <code>@mastersthesis</code></td>
+</tr>
+</tbody>
+</table>
+<p>每筆項目均包含標題、年份、作者（轉換為 <code>Last, First</code> 格式）、期刊／書名（journal/booktitle）、卷（volume）、期（number，分冊或系列）、頁碼、ISSN、DOI、URL 以及備註（如有提供則包含 ISBN、日期或性質）。</p>
+<blockquote>
+<p><strong>備註：</strong> 僅轉換書目出版品。技術產出（軟體、專利、產品）不包含在此版本中。</p>
+</blockquote>
+<h3 id="53-orcid-xml-與-html-指南包含的內容">5.3 ORCID XML 與 HTML 指南包含的內容</h3>
+<ul>
+<li><strong>Education：</strong> 大學部、專科進修、碩士、博士、博士後研究、專業碩士 — 包含機構、科系／課程、起始與結束年份（若仍在學中則留空）。</li>
+<li><strong>Employment：</strong> 機構與職務（會依序使用 Lattes 填寫欄位 <code>OUTRO-ENQUADRAMENTO-FUNCIONAL-INFORMADO</code>、<code>ENQUADRAMENTO-FUNCIONAL</code>、<code>OUTRO-VINCULO-INFORMADO</code>、<code>TIPO-DE-VINCULO</code>；並會忽略如 <code>LIVRE</code> 等 Lattes 佔位值）。</li>
+</ul>
+<blockquote>
+<p><strong>備註：</strong> ORCID 的<strong>網頁介面</strong>不支援以 XML 匯入 Education 與 Employment 資料。請使用 <strong>HTML 指南</strong>手動填寫 — 該指南列出每筆項目的 Organization、Department、Degree/Role、Start 與 End，方便直接複製貼上。XML 檔案則供 ORCID API 使用及作為結構化參考資料。</p>
+</blockquote>
+<h2 id="6-設定">6. 設定</h2>
+<p>本附加元件沒有設定面板，也沒有需要設定的選項。快速鍵可在 <strong>NVDA 功能表 → 偏好設定 → 輸入手勢 → Lattes2Orcid</strong> 中變更。</p>
+<h2 id="7-隱私權">7. 隱私權</h2>
+<p>本附加元件完全離線運作：僅讀取您選取的 XML 檔案，並在同一個資料夾寫入三個輸出檔案。它不會連線至網際網路，也不會將資料傳送到任何地方。</p>
+<h2 id="8-疑難排解">8. 疑難排解</h2>
+<ul>
+<li><strong>「選取 Lattes XML 檔案」</strong> — 對話方塊開啟時未選取任何檔案；請確認 XML 檔案已儲存於磁碟中。</li>
+<li><strong>「在 XML 中找不到任何項目。」</strong> — 該檔案並非 Lattes Curriculum XML，或未包含書目出版品／所屬機構經歷；請確認從 Lattes 平台匯出的檔案是否正確。</li>
+<li><strong>「轉換錯誤。請檢查日誌。」</strong> — XML 檔案已損毀或資料夾沒有寫入權限；請至 NVDA 日誌檢視詳細資訊（<strong>NVDA 功能表 → 工具 → 檢視日誌</strong>）。</li>
+<li><strong>「在此模式下無法寫入磁碟。」</strong> — NVDA 目前處於安全模式，或在目前設定下無法寫入檔案；請在一般工作階段中執行。</li>
+<li><strong>快速鍵沒有反應</strong> — 請確認<strong>輸入手勢</strong>中的手勢設定，並確認附加元件已啟用。</li>
+<li><strong>在 ORCID 中項目顯示為「其他著作」</strong> — 這正是本附加元件的設計目的：請僅將 <code>.bib</code> 檔案匯入至 <strong>Works</strong>，並使用 HTML 指南手動填寫 Education 與 Employment。</li>
+</ul>
+<h2 id="9-版本歷程">9. 版本歷程</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>初始版本。</li>
+<li>將 Lattes XML 轉換為 BibTeX（出版品）、ORCID 3.0 XML（學歷／經歷）及無障礙 HTML 指南。</li>
+<li>支援 ISSN 與 DOI 處理、Lattes 佔位值過濾、博士後研究及專業碩士。</li>
+<li>介面與使用手冊已翻譯為 17 種語言。</li>
+</ul>
+<h2 id="10-授權條款">10. 授權條款</h2>
+<p>GPL v2 — 與 NVDA 採用相同授權條款。</p>
+<h2 id="11-致謝">11. 致謝</h2>
+<ul>
+<li>作者：Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+</ul>
+
+    </main>
+</body>
+</html>

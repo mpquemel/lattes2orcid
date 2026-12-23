@@ -1,0 +1,320 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: lattes2orcid 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: Melhym Quemel <mpquemel@gmail.com>\n"
+"Language: pl\n"
+"Language-Team: pl <pl@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: globalPlugins/lattes2orcid/__init__.py:445
+#: globalPlugins/lattes2orcid/__init__.py:496
+msgid "Specialization"
+msgstr "Specjalizacja"
+
+#: globalPlugins/lattes2orcid/__init__.py:996
+msgid ""
+"Converts a Lattes XML curriculum into ORCID files (BibTeX, XML and HTML "
+"guide)."
+msgstr ""
+"Konwertuje życiorys Lattes XML na pliki ORCID (BibTeX, XML i przewodnik "
+"HTML)."
+
+#: globalPlugins/lattes2orcid/__init__.py:997
+msgid "Lattes2Orcid"
+msgstr "Lattes2Orcid"
+
+#: globalPlugins/lattes2orcid/__init__.py:1029
+msgid "Converting Lattes to ORCID..."
+msgstr "Konwertowanie Lattes do ORCID..."
+
+#: globalPlugins/lattes2orcid/__init__.py:442
+msgid "Undergraduate"
+msgstr "Studia I stopnia"
+
+#: globalPlugins/lattes2orcid/__init__.py:448
+msgid "Master"
+msgstr "Studia magisterskie"
+
+#: globalPlugins/lattes2orcid/__init__.py:451
+msgid "Doctorate"
+msgstr "Doktorat"
+
+#: globalPlugins/lattes2orcid/__init__.py:454
+msgid "Postdoctoral"
+msgstr "Staż podoktorski"
+
+#: globalPlugins/lattes2orcid/__init__.py:457
+msgid "Professional Master"
+msgstr "Studia magisterskie zawodowe"
+
+#: globalPlugins/lattes2orcid/__init__.py:1006
+#: globalPlugins/lattes2orcid/__init__.py:1027
+msgid "Cannot write to disk in this mode."
+msgstr "Nie można zapisać na dysku w tym trybie."
+
+#: globalPlugins/lattes2orcid/__init__.py:1060
+#, python-brace-format
+msgid ""
+"Lattes2Orcid completed successfully!\n"
+"\n"
+"Publications (BibTeX): {n_pubs} entries\n"
+"  File: {bib_path}\n"
+"  Import in ORCID: Works -> Add -> Add BibTeX\n"
+"\n"
+"Affiliations (ORCID XML): {n_affil} entries\n"
+"  Educations: {edu}\n"
+"  Employments: {emp}\n"
+"  File: {xml_out}\n"
+"\n"
+"HTML guide: {html_path}\n"
+"\n"
+"Do you want to open the folder with the files?"
+msgstr ""
+"Lattes2Orcid zakończył pracę pomyślnie!\n"
+"\n"
+"Publikacje (BibTeX) – liczba wpisów: {n_pubs}\n"
+"  Plik: {bib_path}\n"
+"  Import w ORCID: Works -> Add -> Add BibTeX\n"
+"\n"
+"Afiliacje (ORCID XML) – liczba wpisów: {n_affil}\n"
+"  Wykształcenie: {edu}\n"
+"  Zatrudnienie: {emp}\n"
+"  Plik: {xml_out}\n"
+"\n"
+"Przewodnik HTML: {html_path}\n"
+"\n"
+"Czy chcesz otworzyć folder z plikami?"
+
+#: globalPlugins/lattes2orcid/__init__.py:470
+#, python-brace-format
+msgid "{level} in {course}"
+msgstr "{level}: {course}"
+
+#: globalPlugins/lattes2orcid/__init__.py:496
+#, python-brace-format
+msgid "Specialization in {course}"
+msgstr "Specjalizacja: {course}"
+
+#: globalPlugins/lattes2orcid/__init__.py:530
+msgid "Institutional affiliation"
+msgstr "Afiliacja instytucjonalna"
+
+#: globalPlugins/lattes2orcid/__init__.py:881
+#: globalPlugins/lattes2orcid/__init__.py:895
+msgid "ORCID guide - Lattes data"
+msgstr "Przewodnik ORCID - dane Lattes"
+
+#: globalPlugins/lattes2orcid/__init__.py:903
+msgid "Instructions"
+msgstr "Instrukcje"
+
+#: globalPlugins/lattes2orcid/__init__.py:904
+msgid ""
+"This guide contains the education and employment data extracted from "
+"Lattes."
+msgstr ""
+"Ten przewodnik zawiera dane o wykształceniu i zatrudnieniu wyodrębnione z"
+" Lattes."
+
+#: globalPlugins/lattes2orcid/__init__.py:905
+msgid ""
+"Use this data to manually fill the Education and Employment sections in "
+"ORCID."
+msgstr ""
+"Użyj tych danych, aby ręcznie wypełnić sekcje Wykształcenie i "
+"Zatrudnienie w ORCID."
+
+#: globalPlugins/lattes2orcid/__init__.py:1014
+msgid "Select the Lattes XML file"
+msgstr "Wybierz plik Lattes XML"
+
+#: globalPlugins/lattes2orcid/__init__.py:1036
+msgid "No entries found in the XML."
+msgstr "Nie znaleziono żadnych wpisów w pliku XML."
+
+#: globalPlugins/lattes2orcid/__init__.py:1056
+msgid "Conversion error. Check the log."
+msgstr "Błąd konwersji. Sprawdź log."
+
+#: globalPlugins/lattes2orcid/__init__.py:1100
+#, python-brace-format
+msgid "Completed: {n_pubs} publications, {n_affil} affiliations."
+msgstr "Zakończono: publikacje – {n_pubs}, afiliacje – {n_affil}."
+
+#: globalPlugins/lattes2orcid/__init__.py:477
+#: globalPlugins/lattes2orcid/__init__.py:499
+#: globalPlugins/lattes2orcid/__init__.py:533
+msgid "Institution not informed"
+msgstr "Nie podano instytucji"
+
+#: globalPlugins/lattes2orcid/__init__.py:897
+msgid "Researcher:"
+msgstr "Badacz:"
+
+#: globalPlugins/lattes2orcid/__init__.py:899
+msgid "ORCID:"
+msgstr "ORCID:"
+
+#: globalPlugins/lattes2orcid/__init__.py:912
+msgid "Education and Qualifications"
+msgstr "Wykształcenie i kwalifikacje"
+
+#: globalPlugins/lattes2orcid/__init__.py:913
+msgid "For each entry below, go to ORCID -> Education -> Add manually."
+msgstr ""
+"Dla każdego poniższego wpisu przejdź do ORCID -> Education -> Add "
+"manually."
+
+#: globalPlugins/lattes2orcid/__init__.py:933
+msgid "Employment"
+msgstr "Zatrudnienie"
+
+#: globalPlugins/lattes2orcid/__init__.py:934
+msgid "For each entry below, go to ORCID -> Employment -> Add manually."
+msgstr ""
+"Dla każdego poniższego wpisu przejdź do ORCID -> Employment -> Add "
+"manually."
+
+#: globalPlugins/lattes2orcid/__init__.py:952
+msgid "Publications (import via BibTeX)"
+msgstr "Publikacje (import przez BibTeX)"
+
+#: globalPlugins/lattes2orcid/__init__.py:971
+msgid "Warnings"
+msgstr "Ostrzeżenia"
+
+#: globalPlugins/lattes2orcid/__init__.py:1015
+msgid "Lattes XML (*.xml)|*.xml"
+msgstr "Lattes XML (*.xml)|*.xml"
+
+#: globalPlugins/lattes2orcid/__init__.py:1084
+#: globalPlugins/lattes2orcid/__init__.py:1090
+msgid "Lattes2Orcid - Report"
+msgstr "Lattes2Orcid - Raport"
+
+#: globalPlugins/lattes2orcid/__init__.py:394
+#, python-brace-format
+msgid "XML error: {error}"
+msgstr "Błąd XML: {error}"
+
+#: globalPlugins/lattes2orcid/__init__.py:588
+#: globalPlugins/lattes2orcid/__init__.py:626
+#: globalPlugins/lattes2orcid/__init__.py:667
+#: globalPlugins/lattes2orcid/__init__.py:703
+#: globalPlugins/lattes2orcid/__init__.py:738
+#: globalPlugins/lattes2orcid/__init__.py:780
+msgid "No title"
+msgstr "Brak tytułu"
+
+#: globalPlugins/lattes2orcid/__init__.py:906
+#, python-brace-format
+msgid "The file {bib} contains only publications for BibTeX import."
+msgstr "Plik {bib} zawiera wyłącznie publikacje do importu przez BibTeX."
+
+#: globalPlugins/lattes2orcid/__init__.py:907
+#, python-brace-format
+msgid "In ORCID: Works -> Add -> Add BibTeX -> select {bib}"
+msgstr "W ORCID: Works -> Add -> Add BibTeX -> wybierz {bib}"
+
+#: globalPlugins/lattes2orcid/__init__.py:958
+msgid "Type:"
+msgstr "Typ:"
+
+#: globalPlugins/lattes2orcid/__init__.py:918
+#: globalPlugins/lattes2orcid/__init__.py:939
+msgid "Organization:"
+msgstr "Organizacja:"
+
+#: globalPlugins/lattes2orcid/__init__.py:920
+msgid "Department:"
+msgstr "Wydział/dział:"
+
+#: globalPlugins/lattes2orcid/__init__.py:922
+msgid "Degree/Role:"
+msgstr "Tytuł/stanowisko:"
+
+#: globalPlugins/lattes2orcid/__init__.py:924
+#: globalPlugins/lattes2orcid/__init__.py:943
+msgid "Start:"
+msgstr "Początek:"
+
+#: globalPlugins/lattes2orcid/__init__.py:926
+#: globalPlugins/lattes2orcid/__init__.py:928
+#: globalPlugins/lattes2orcid/__init__.py:945
+#: globalPlugins/lattes2orcid/__init__.py:947
+msgid "End:"
+msgstr "Koniec:"
+
+#: globalPlugins/lattes2orcid/__init__.py:928
+msgid "(in progress)"
+msgstr "(w trakcie)"
+
+#: globalPlugins/lattes2orcid/__init__.py:941
+msgid "Role:"
+msgstr "Stanowisko:"
+
+#: globalPlugins/lattes2orcid/__init__.py:947
+msgid "(current)"
+msgstr "(obecnie)"
+
+#: globalPlugins/lattes2orcid/__init__.py:953
+#, python-brace-format
+msgid "Total: {n} publications."
+msgstr "Łącznie publikacji: {n}."
+
+#: globalPlugins/lattes2orcid/__init__.py:954
+#, python-brace-format
+msgid "Import the file {bib} in ORCID via Works -> Add BibTeX."
+msgstr "Zaimportuj plik {bib} w ORCID przez Works -> Add BibTeX."
+
+#: globalPlugins/lattes2orcid/__init__.py:960
+msgid "Year:"
+msgstr "Rok:"
+
+#: globalPlugins/lattes2orcid/__init__.py:962
+msgid "Journal:"
+msgstr "Czasopismo:"
+
+#: globalPlugins/lattes2orcid/__init__.py:964
+msgid "DOI:"
+msgstr "DOI:"
+
+#: globalPlugins/lattes2orcid/__init__.py:966
+msgid "Authors:"
+msgstr "Autorzy:"
+
+#: globalPlugins/lattes2orcid/__init__.py:408
+#, python-brace-format
+msgid "Encoding fallback error: {error}"
+msgstr "Błąd awaryjnego kodowania: {error}"
+
+#: globalPlugins/lattes2orcid/__init__.py:710
+#, python-brace-format
+msgid "ISBN: {isbn}"
+msgstr "ISBN: {isbn}"
+
+#: globalPlugins/lattes2orcid/__init__.py:743
+#, python-brace-format
+msgid "Date: {date}"
+msgstr "Data: {date}"
+
+#: globalPlugins/lattes2orcid/__init__.py:786
+#, python-brace-format
+msgid "Nature: {nature}"
+msgstr "Rodzaj: {nature}"
+
+#: globalPlugins/lattes2orcid/__init__.py:916
+#: globalPlugins/lattes2orcid/__init__.py:937
+#, python-brace-format
+msgid "Entry {n}: {title}"
+msgstr "Wpis {n}: {title}"
+

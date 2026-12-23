@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattes2Orcid — ユーザーマニュアル</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">メイン コンテンツへスキップ</a>
+
+    <header role="banner">
+        <h1>Lattes2Orcid — ユーザーマニュアル</h1>
+    </header>
+
+    <nav role="navigation" aria-label="目次">
+        <h2>目次</h2>
+        <ul>
+            <li><a href="#1-概要">1. 概要</a></li>
+            <li><a href="#2-動作要件">2. 動作要件</a></li>
+            <li><a href="#3-インストール">3. インストール</a></li>
+            <li><a href="#4-コマンドとキーボードショートカット">4. コマンドとキーボードショートカット</a></li>
+            <li><a href="#5-使用手順">5. 使用手順</a></li>
+            <li><a href="#6-設定">6. 設定</a></li>
+            <li><a href="#7-プライバシー">7. プライバシー</a></li>
+            <li><a href="#8-トラブルシューティング">8. トラブルシューティング</a></li>
+            <li><a href="#9-バージョン履歴">9. バージョン履歴</a></li>
+            <li><a href="#10-ライセンス">10. ライセンス</a></li>
+            <li><a href="#11-クレジット">11. クレジット</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>バージョン 1.0.0</strong> · 作成者: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/lattes2orcid">プロジェクトページ</a></p>
+<h2 id="1-概要">1. 概要</h2>
+<p><strong>Lattes2Orcid</strong> (<code>lattes2orcid</code>) は、<strong>Lattes Curriculum</strong>（ブラジル CNPq）の XML を、研究者のデータを <strong>ORCID</strong> にインポートしやすくする 3 つのファイルに変換します:</p>
+<ol>
+<li><strong>出版物を含む BibTeX (<code>.bib</code>)</strong> — ORCID の <strong>Works</strong> (Works → Add → Add BibTeX) にインポートするためのファイルです。このファイルには書誌的な業績のみが含まれます。</li>
+<li><strong>ORCID 3.0 XML</strong>（学歴および職歴） — ORCID API での利用や、構造化された参照データとして使用します。</li>
+<li><strong>アクセシブルな HTML ガイド</strong> — ORCID に手動で入力できるよう Education および Employment のデータをまとめたもので、NVDA で <strong>H</strong>、<strong>K</strong>、および矢印キーを使って読み上げられる見出し構造になっています。</li>
+</ol>
+<p>主な目的は、<strong>出版物</strong>と<strong>所属情報</strong>を分離することで、Lattes の項目が ORCID 上で「other works（その他の業績）」として登録されてしまうよくある問題を防ぐことです。</p>
+<h2 id="2-動作要件">2. 動作要件</h2>
+<ul>
+<li><strong>NVDA 2026.1 以降</strong> (Python 3.13、64-bit)。</li>
+<li><strong>Windows 10 以降</strong>。</li>
+<li><strong>Lattes Curriculum のエクスポート済み XML</strong>（CNPq Lattes プラットフォームからダウンロードしたもの）。</li>
+<li>XML ファイルが保存されているフォルダーへの書き込み権限（3 つのファイルは同じフォルダーに作成されます）。</li>
+<li><strong>インターネット接続は不要です。</strong></li>
+</ul>
+<h2 id="3-インストール">3. インストール</h2>
+<ol>
+<li><code>lattes2orcid-1.0.0.nvda-addon</code> パッケージをダウンロードします。</li>
+<li>ファイルを直接開くか、<strong>NVDA メニュー → ツール → アドオンストア → 外部ソースからインストール</strong> を開き、ダウンロードしたファイルを選択します。</li>
+<li>インストールの確認ダイアログで承認し、指示に従って NVDA を再起動します。</li>
+<li><strong>NVDA+Shift+Alt+L</strong> を押して開始します。</li>
+</ol>
+<p>後で削除するには、<strong>NVDA メニュー → ツール → アドオンストア → インストール済みアドオン → Lattes2Orcid → 削除</strong> を選択します。</p>
+<h2 id="4-コマンドとキーボードショートカット">4. コマンドとキーボードショートカット</h2>
+<table>
+<thead>
+<tr>
+<th>ショートカット</th>
+<th>カテゴリー</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Alt+L</strong></td>
+<td>Lattes2Orcid</td>
+<td>Lattes の XML を選択するためのファイル選択ダイアログを開きます。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注記:</strong> 旧バージョンでのショートカットは <strong>NVDA+L</strong> でしたが、これは NVDA の <em>Laptop</em> キーボードレイアウトで現在行を読み上げる標準コマンドと重複します。この競合を避けるため、ショートカットは <strong>NVDA+Shift+Alt+L</strong> に変更されました。<strong>NVDA メニュー → 設定 → 入力ジェスチャー → Lattes2Orcid</strong> から任意の別ジェスチャーを設定できます。</p>
+</blockquote>
+<h2 id="5-使用手順">5. 使用手順</h2>
+<ol>
+<li>CNPq Lattes プラットフォームから Lattes Curriculum の XML をエクスポートし、コンピューターに保存します（例: <code>4629884576807167.xml</code>）。</li>
+<li><strong>NVDA+Shift+Alt+L</strong> を押します。ファイル選択ダイアログが開きます。</li>
+<li>XML ファイルを選択し、<strong>Enter</strong> を押します。</li>
+<li>アドオンが <code>Lattes を ORCID に変換しています...</code> と読み上げ、バックグラウンドで処理を実行します。</li>
+<li>完了すると、<strong>XML ファイルと同じフォルダーに</strong> 3 つのファイルが作成されます:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;名前&gt;_publicacoes.bib</code></td>
+<td>出版物を含む BibTeX（ORCID Works にインポート）</td>
+</tr>
+<tr>
+<td><code>&lt;名前&gt;_orcid_afiliacoes.xml</code></td>
+<td>Education および Employment を含む ORCID 3.0 XML</td>
+</tr>
+<tr>
+<td><code>&lt;名前&gt;_guia_orcid.html</code></td>
+<td>手動入力用のアクセシブルな HTML ガイド</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>NVDA が <code>完了: 出版物 N 件、所属 M 件。</code> と読み上げ、件数と各ファイルのパスをまとめたレポートを表示するとともに、フォルダーを開くかどうか尋ねます。<strong>はい</strong> を選択すると、Windows エクスプローラーでフォルダーが開きます。</li>
+</ol>
+<h3 id="51-実際の履歴書での例">5.1 実際の履歴書での例</h3>
+<p>XML ファイル <code>4629884576807167.xml</code>（出版物 7 件、学歴 6 件、職歴 8 件）を使用すると、アドオンは次のファイルを作成します:</p>
+<ul>
+<li><code>4629884576807167_publicacoes.bib</code> — BibTeX エントリー 7 件（<code>@article</code>、<code>@inproceedings</code>、<code>@incollection</code>、<code>@mastersthesis</code> など）</li>
+<li><code>4629884576807167_orcid_afiliacoes.xml</code> — 学歴 6 件および職歴 8 件</li>
+<li><code>4629884576807167_guia_orcid.html</code> — 同じデータをまとめたガイド</li>
+</ul>
+<blockquote>
+<p><strong>ヒント:</strong> HTML ガイド内には <code>.bib</code> ファイル自身のファイル名（例: <code>4629884576807167_publicacoes.bib</code>）が記載されているため、ORCID でどのファイルを選択すればよいか迷うことはありません。</p>
+</blockquote>
+<h3 id="52-bibtex-に変換される内容">5.2 BibTeX に変換される内容</h3>
+<table>
+<thead>
+<tr>
+<th>Lattes の業績区分</th>
+<th>BibTeX タイプ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学術雑誌論文</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>学会・イベント発表論文（予稿集）</td>
+<td><code>@inproceedings</code></td>
+</tr>
+<tr>
+<td>書籍の章</td>
+<td><code>@incollection</code></td>
+</tr>
+<tr>
+<td>書籍</td>
+<td><code>@book</code></td>
+</tr>
+<tr>
+<td>新聞・一般誌記事</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>博士論文 / 修士論文</td>
+<td><code>@phdthesis</code> / <code>@mastersthesis</code></td>
+</tr>
+</tbody>
+</table>
+<p>各エントリーには、タイトル、発行年、著者（<code>姓, 名</code> 形式に変換）、雑誌名/書名、巻、号（分冊またはシリーズ）、ページ、ISSN、DOI、URL、および注記（記載がある場合は ISBN、日付、または種別）が含まれます。</p>
+<blockquote>
+<p><strong>注記:</strong> 変換対象は書誌的な業績のみです。技術的業績（ソフトウェア、特許、製品など）はこのバージョンには含まれません。</p>
+</blockquote>
+<h3 id="53-orcid-xml-および-html-ガイドに含まれる内容">5.3 ORCID XML および HTML ガイドに含まれる内容</h3>
+<ul>
+<li><strong>Education:</strong> 学士、専門課程、修士、博士、ポスドク、専門職修士 — 機関名、課程・専攻、開始年、終了年（在学中の場合は空欄）が含まれます。</li>
+<li><strong>Employment:</strong> 機関名および役職（Lattes の入力フィールド <code>OUTRO-ENQUADRAMENTO-FUNCIONAL-INFORMADO</code>、<code>ENQUADRAMENTO-FUNCIONAL</code>、<code>OUTRO-VINCULO-INFORMADO</code>、<code>TIPO-DE-VINCULO</code> をこの順に使用し、<code>LIVRE</code> のような Lattes のセンチネル値は無視されます）。</li>
+</ul>
+<blockquote>
+<p><strong>注記:</strong> ORCID の <strong>Web インターフェース</strong> は、Education および Employment の XML インポートに対応していません。手動入力には <strong>HTML ガイド</strong> を使用してください。ガイドには各項目が Organization、Department、Degree/Role、Start、End の順で一覧表示されており、そのままコピーして貼り付けられます。XML は ORCID API での利用や構造化リファレンスとして役立ちます。</p>
+</blockquote>
+<h2 id="6-設定">6. 設定</h2>
+<p>設定パネルはありません。このアドオンには構成が必要なオプションはありません。ショートカットは <strong>NVDA メニュー → 設定 → 入力ジェスチャー → Lattes2Orcid</strong> で変更できます。</p>
+<h2 id="7-プライバシー">7. プライバシー</h2>
+<p>このアドオンはオフラインで動作します。選択した XML ファイルのみを読み込み、同じフォルダーに 3 つのファイルを書き出します。インターネットには接続せず、外部にデータを送信することもありません。</p>
+<h2 id="8-トラブルシューティング">8. トラブルシューティング</h2>
+<ul>
+<li><strong>「Lattes XML ファイルを選択してください」</strong> — ダイアログが空の状態で開かれました。XML ファイルがディスクに保存されていることを確認してください。</li>
+<li><strong>「XML 内にエントリーが見つかりませんでした。」</strong> — ファイルが Lattes Curriculum の XML ではないか、書誌的業績または所属情報が含まれていません。Lattes プラットフォームでのエクスポートを確認してください。</li>
+<li><strong>「変換エラーです。ログを確認してください。」</strong> — XML が破損しているか、フォルダーに書き込み権限がありません。NVDA のログ（<strong>NVDA メニュー → ツール → ログビューアー</strong>）で詳細を確認してください。</li>
+<li><strong>「このモードではディスクに書き込めません。」</strong> — NVDA がセキュアモードで動作しているか、現在の設定では書き込みができません。通常セッションで実行してください。</li>
+<li><strong>ショートカットが反応しない</strong> — <strong>入力ジェスチャー</strong> でジェスチャーの割り当てを確認し、アドオンが有効になっていることを確認してください。</li>
+<li><strong>ORCID で項目が「other works」として表示される</strong> — これこそが本アドオンの目的です。<code>.bib</code> ファイルは <strong>Works</strong> にのみインポートし、Education/Employment は HTML ガイドを使って手動で入力してください。</li>
+</ul>
+<h2 id="9-バージョン履歴">9. バージョン履歴</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>初回リリース。</li>
+<li>Lattes の XML を BibTeX（出版物）、ORCID 3.0 XML（学歴・職歴）、およびアクセシブルな HTML ガイドに変換します。</li>
+<li>ISSN および DOI の処理、Lattes のセンチネル値のフィルタリング、ポスドクおよび専門職修士への対応。</li>
+<li>インターフェースおよびマニュアルを 17 言語に翻訳。</li>
+</ul>
+<h2 id="10-ライセンス">10. ライセンス</h2>
+<p>GPL v2 — NVDA と同じライセンスです。</p>
+<h2 id="11-クレジット">11. クレジット</h2>
+<ul>
+<li>作成者: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+</ul>
+
+    </main>
+</body>
+</html>

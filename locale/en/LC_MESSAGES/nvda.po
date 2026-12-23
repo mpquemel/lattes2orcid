@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Specialization"
+msgstr "Specialization"
+
+msgid "Converts a Lattes XML curriculum into ORCID files (BibTeX, XML and HTML guide)."
+msgstr "Converts a Lattes XML curriculum into ORCID files (BibTeX, XML and HTML guide)."
+
+msgid "Lattes2Orcid"
+msgstr "Lattes2Orcid"
+
+msgid "Converting Lattes to ORCID..."
+msgstr "Converting Lattes to ORCID..."
+
+msgid "Undergraduate"
+msgstr "Undergraduate"
+
+msgid "Master"
+msgstr "Master"
+
+msgid "Doctorate"
+msgstr "Doctorate"
+
+msgid "Postdoctoral"
+msgstr "Postdoctoral"
+
+msgid "Professional Master"
+msgstr "Professional Master"
+
+msgid "Cannot write to disk in this mode."
+msgstr "Cannot write to disk in this mode."
+
+msgid "Lattes2Orcid completed successfully!\n\nPublications (BibTeX): {n_pubs} entries\n  File: {bib_path}\n  Import in ORCID: Works -> Add -> Add BibTeX\n\nAffiliations (ORCID XML): {n_affil} entries\n  Educations: {edu}\n  Employments: {emp}\n  File: {xml_out}\n\nHTML guide: {html_path}\n\nDo you want to open the folder with the files?"
+msgstr "Lattes2Orcid completed successfully!\n\nPublications (BibTeX): {n_pubs} entries\n  File: {bib_path}\n  Import in ORCID: Works -> Add -> Add BibTeX\n\nAffiliations (ORCID XML): {n_affil} entries\n  Educations: {edu}\n  Employments: {emp}\n  File: {xml_out}\n\nHTML guide: {html_path}\n\nDo you want to open the folder with the files?"
+
+msgid "{level} in {course}"
+msgstr "{level} in {course}"
+
+msgid "Specialization in {course}"
+msgstr "Specialization in {course}"
+
+msgid "Institutional affiliation"
+msgstr "Institutional affiliation"
+
+msgid "ORCID guide - Lattes data"
+msgstr "ORCID guide - Lattes data"
+
+msgid "Instructions"
+msgstr "Instructions"
+
+msgid "This guide contains the education and employment data extracted from Lattes."
+msgstr "This guide contains the education and employment data extracted from Lattes."
+
+msgid "Use this data to manually fill the Education and Employment sections in ORCID."
+msgstr "Use this data to manually fill the Education and Employment sections in ORCID."
+
+msgid "Select the Lattes XML file"
+msgstr "Select the Lattes XML file"
+
+msgid "No entries found in the XML."
+msgstr "No entries found in the XML."
+
+msgid "Conversion error. Check the log."
+msgstr "Conversion error. Check the log."
+
+msgid "Completed: {n_pubs} publications, {n_affil} affiliations."
+msgstr "Completed: {n_pubs} publications, {n_affil} affiliations."
+
+msgid "Institution not informed"
+msgstr "Institution not informed"
+
+msgid "Researcher:"
+msgstr "Researcher:"
+
+msgid "ORCID:"
+msgstr "ORCID:"
+
+msgid "Education and Qualifications"
+msgstr "Education and Qualifications"
+
+msgid "For each entry below, go to ORCID -> Education -> Add manually."
+msgstr "For each entry below, go to ORCID -> Education -> Add manually."
+
+msgid "Employment"
+msgstr "Employment"
+
+msgid "For each entry below, go to ORCID -> Employment -> Add manually."
+msgstr "For each entry below, go to ORCID -> Employment -> Add manually."
+
+msgid "Publications (import via BibTeX)"
+msgstr "Publications (import via BibTeX)"
+
+msgid "Warnings"
+msgstr "Warnings"
+
+msgid "Lattes XML (*.xml)|*.xml"
+msgstr "Lattes XML (*.xml)|*.xml"
+
+msgid "Lattes2Orcid - Report"
+msgstr "Lattes2Orcid - Report"
+
+msgid "XML error: {error}"
+msgstr "XML error: {error}"
+
+msgid "No title"
+msgstr "No title"
+
+msgid "The file {bib} contains only publications for BibTeX import."
+msgstr "The file {bib} contains only publications for BibTeX import."
+
+msgid "In ORCID: Works -> Add -> Add BibTeX -> select {bib}"
+msgstr "In ORCID: Works -> Add -> Add BibTeX -> select {bib}"
+
+msgid "Type:"
+msgstr "Type:"
+
+msgid "Organization:"
+msgstr "Organization:"
+
+msgid "Department:"
+msgstr "Department:"
+
+msgid "Degree/Role:"
+msgstr "Degree/Role:"
+
+msgid "Start:"
+msgstr "Start:"
+
+msgid "End:"
+msgstr "End:"
+
+msgid "(in progress)"
+msgstr "(in progress)"
+
+msgid "Role:"
+msgstr "Role:"
+
+msgid "(current)"
+msgstr "(current)"
+
+msgid "Total: {n} publications."
+msgstr "Total: {n} publications."
+
+msgid "Import the file {bib} in ORCID via Works -> Add BibTeX."
+msgstr "Import the file {bib} in ORCID via Works -> Add BibTeX."
+
+msgid "Year:"
+msgstr "Year:"
+
+msgid "Journal:"
+msgstr "Journal:"
+
+msgid "DOI:"
+msgstr "DOI:"
+
+msgid "Authors:"
+msgstr "Authors:"
+
+msgid "Encoding fallback error: {error}"
+msgstr "Encoding fallback error: {error}"
+
+msgid "ISBN: {isbn}"
+msgstr "ISBN: {isbn}"
+
+msgid "Date: {date}"
+msgstr "Date: {date}"
+
+msgid "Nature: {nature}"
+msgstr "Nature: {nature}"
+
+msgid "Entry {n}: {title}"
+msgstr "Entry {n}: {title}"
+

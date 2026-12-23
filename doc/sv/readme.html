@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattes2Orcid — Användarhandbok</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehåll</a>
+
+    <header role="banner">
+        <h1>Lattes2Orcid — Användarhandbok</h1>
+    </header>
+
+    <nav role="navigation" aria-label="Innehållsförteckning">
+        <h2>Innehållsförteckning</h2>
+        <ul>
+            <li><a href="#1-beskrivning">1. Beskrivning</a></li>
+            <li><a href="#2-krav">2. Krav</a></li>
+            <li><a href="#3-installation">3. Installation</a></li>
+            <li><a href="#4-kommandon-och-kortkommandon">4. Kommandon och kortkommandon</a></li>
+            <li><a href="#5-steg-för-steg-användning">5. Steg-för-steg-användning</a></li>
+            <li><a href="#6-inställningar">6. Inställningar</a></li>
+            <li><a href="#7-integritet">7. Integritet</a></li>
+            <li><a href="#8-felsökning">8. Felsökning</a></li>
+            <li><a href="#9-versionshistorik">9. Versionshistorik</a></li>
+            <li><a href="#10-licens">10. Licens</a></li>
+            <li><a href="#11-medverkande">11. Medverkande</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Version 1.0.0</strong> · Författare: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/lattes2orcid">Projektsida</a></p>
+<h2 id="1-beskrivning">1. Beskrivning</h2>
+<p><strong>Lattes2Orcid</strong> (<code>lattes2orcid</code>) konverterar XML-filen från ett <strong>Lattes Curriculum</strong> (CNPq, Brasilien) till tre filer som hjälper till att importera forskarens uppgifter till <strong>ORCID</strong>:</p>
+<ol>
+<li><strong>BibTeX (<code>.bib</code>) med publikationerna</strong> — för import till ORCID <strong>Works</strong> (Works → Add → Add BibTeX). Endast bibliografiska produktioner ingår i denna fil.</li>
+<li><strong>ORCID 3.0 XML</strong> med akademisk utbildning och yrkesanställningar — för användning med ORCID API eller som strukturerad referens.</li>
+<li><strong>Tillgänglig HTML-guide</strong> — med uppgifterna för Education och Employment klara att fyllas i manuellt i ORCID, i en rubrikstruktur som NVDA läser med <strong>H</strong>, <strong>K</strong> och piltangenterna.</li>
+</ol>
+<p>Huvudsyftet är att skilja <strong>publikationer</strong> från <strong>anknytningar</strong>, så att man undviker det vanliga problemet att Lattes-poster visas som &quot;övriga verk&quot; i ORCID.</p>
+<h2 id="2-krav">2. Krav</h2>
+<ul>
+<li><strong>NVDA 2026.1 eller senare</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 eller senare</strong>.</li>
+<li><strong>XML-exporten av ditt Lattes Curriculum</strong> (hämtad från CNPq:s Lattes-plattform).</li>
+<li>Skrivbehörighet i mappen där XML-filen ligger (de tre filerna skapas bredvid den).</li>
+<li><strong>Ingen internetanslutning krävs.</strong></li>
+</ul>
+<h2 id="3-installation">3. Installation</h2>
+<ol>
+<li>Ladda ner paketet <code>lattes2orcid-1.0.0.nvda-addon</code>.</li>
+<li>Öppna filen direkt, eller gå till <strong>NVDA-menyn → Verktyg → Tilläggsbutik → Installera från extern källa</strong> och välj den nedladdade filen.</li>
+<li>Bekräfta installationsdialogen och starta om NVDA när du uppmanas till det.</li>
+<li>Tryck <strong>NVDA+Shift+Alt+L</strong> för att starta.</li>
+</ol>
+<p>För att ta bort tillägget senare: <strong>NVDA-menyn → Verktyg → Tilläggsbutik → Installerade tillägg → Lattes2Orcid → Ta bort</strong>.</p>
+<h2 id="4-kommandon-och-kortkommandon">4. Kommandon och kortkommandon</h2>
+<table>
+<thead>
+<tr>
+<th>Kortkommando</th>
+<th>Kategori</th>
+<th>Åtgärd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Alt+L</strong></td>
+<td>Lattes2Orcid</td>
+<td>Öppnar filväljaren för att välja XML-filen från Lattes.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Obs.</strong> I äldre versioner var kortkommandot <strong>NVDA+L</strong>, som i NVDA:s tangentbordslayout <em>Laptop</em> är det inbyggda kommandot för att läsa aktuell rad. Kortkommandot ändrades till <strong>NVDA+Shift+Alt+L</strong> för att undvika denna konflikt. Du kan ange en annan gest under <strong>NVDA-menyn → Inställningar → Inmatningsgester → Lattes2Orcid</strong>.</p>
+</blockquote>
+<h2 id="5-steg-för-steg-användning">5. Steg-för-steg-användning</h2>
+<ol>
+<li>Exportera XML-filen för ditt Lattes Curriculum från CNPq:s Lattes-plattform och spara den på datorn (till exempel <code>4629884576807167.xml</code>).</li>
+<li>Tryck <strong>NVDA+Shift+Alt+L</strong>. Filväljardialogen öppnas.</li>
+<li>Välj XML-filen och tryck <strong>Enter</strong>.</li>
+<li>Tillägget läser upp <code>Konverterar Lattes till ORCID...</code> och arbetar i bakgrunden.</li>
+<li>När konverteringen är klar skapas tre filer <strong>i samma mapp som XML-filen</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Fil</th>
+<th>Innehåll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;namn&gt;_publicacoes.bib</code></td>
+<td>BibTeX med publikationerna (importera i ORCID Works)</td>
+</tr>
+<tr>
+<td><code>&lt;namn&gt;_orcid_afiliacoes.xml</code></td>
+<td>ORCID 3.0 XML med Education och Employment</td>
+</tr>
+<tr>
+<td><code>&lt;namn&gt;_guia_orcid.html</code></td>
+<td>Tillgänglig HTML-guide för manuell ifyllning</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>NVDA läser upp <code>Slutfört: N publikationer, M anknytningar.</code> och visar en rapport med antalet poster och sökvägen till varje fil samt frågar om du vill öppna mappen. Välj <strong>Ja</strong> för att öppna den i Utforskaren.</li>
+</ol>
+<h3 id="51-exempel-med-ett-verkligt-cv">5.1 Exempel med ett verkligt CV</h3>
+<p>Med XML-filen <code>4629884576807167.xml</code> (7 publikationer, 6 utbildningsposter och 8 anställningsposter) skapar tillägget:</p>
+<ul>
+<li><code>4629884576807167_publicacoes.bib</code> — 7 BibTeX-poster (<code>@article</code>, <code>@inproceedings</code>, <code>@incollection</code>, <code>@mastersthesis</code>...);</li>
+<li><code>4629884576807167_orcid_afiliacoes.xml</code> — 6 utbildningsposter och 8 anställningsposter;</li>
+<li><code>4629884576807167_guia_orcid.html</code> — guiden med samma uppgifter.</li>
+</ul>
+<blockquote>
+<p><strong>Tips.</strong> <code>.bib</code>-filens eget namn anges i HTML-guiden (till exempel <code>4629884576807167_publicacoes.bib</code>), så det råder ingen tvekan om vilken fil som ska väljas i ORCID.</p>
+</blockquote>
+<h3 id="52-vad-som-konverteras-till-bibtex">5.2 Vad som konverteras till BibTeX</h3>
+<table>
+<thead>
+<tr>
+<th>Lattes-produktion</th>
+<th>BibTeX-typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artikel i tidskrift</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Konferensbidrag (proceedings)</td>
+<td><code>@inproceedings</code></td>
+</tr>
+<tr>
+<td>Bokkapitel</td>
+<td><code>@incollection</code></td>
+</tr>
+<tr>
+<td>Bok</td>
+<td><code>@book</code></td>
+</tr>
+<tr>
+<td>Text i dagstidning/tidskrift</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Doktorsavhandling / masteruppsats</td>
+<td><code>@phdthesis</code> / <code>@mastersthesis</code></td>
+</tr>
+</tbody>
+</table>
+<p>Varje post innehåller titel, år, författare (konverterade till <code>Efternamn, Förnamn</code>), tidskrift/boktitel, volym, nummer (häfte eller serie), sidor, ISSN, DOI, URL och anmärkning (ISBN, datum eller art, när uppgifterna finns).</p>
+<blockquote>
+<p><strong>Obs.</strong> Endast bibliografiska produktioner konverteras. Tekniska produktioner (programvara, patent, produkter) ingår inte i denna version.</p>
+</blockquote>
+<h3 id="53-vad-som-ingår-i-orcid-xml-och-html-guiden">5.3 Vad som ingår i ORCID XML och HTML-guiden</h3>
+<ul>
+<li><strong>Education:</strong> grundutbildning, specialisering, masterutbildning, doktorsexamen, postdoktor, yrkesmaster — med lärosäte, utbildning, start- och slutår (tomt när utbildningen pågår).</li>
+<li><strong>Employment:</strong> organisation och befattning (Lattes-fälten <code>OUTRO-ENQUADRAMENTO-FUNCIONAL-INFORMADO</code>, <code>ENQUADRAMENTO-FUNCIONAL</code>, <code>OUTRO-VINCULO-INFORMADO</code>, <code>TIPO-DE-VINCULO</code> används i denna ordning; platshållarvärden i Lattes såsom <code>LIVRE</code> ignoreras).</li>
+</ul>
+<blockquote>
+<p><strong>Obs.</strong> ORCID:s <strong>webbgränssnitt</strong> tar inte emot XML-import för Education och Employment. Använd <strong>HTML-guiden</strong> för att fylla i dem manuellt — guiden listar varje post med Organization, Department, Degree/Role, Start och End, klara att kopiera och klistra in. XML-filen är avsedd för ORCID API och som strukturerad referens.</p>
+</blockquote>
+<h2 id="6-inställningar">6. Inställningar</h2>
+<p>Det finns ingen inställningspanel: tillägget har inga alternativ att konfigurera. Kortkommandot kan ändras under <strong>NVDA-menyn → Inställningar → Inmatningsgester → Lattes2Orcid</strong>.</p>
+<h2 id="7-integritet">7. Integritet</h2>
+<p>Tillägget fungerar helt offline: det läser endast den XML-fil du valt och sparar de tre filerna bredvid den. Det ansluter inte till internet och skickar inga data någonstans.</p>
+<h2 id="8-felsökning">8. Felsökning</h2>
+<ul>
+<li><strong>&quot;Välj XML-filen från Lattes&quot;</strong> — dialogen öppnades tom; kontrollera att XML-filen är sparad på disken.</li>
+<li><strong>&quot;Inga poster hittades i XML-filen.&quot;</strong> — filen är inte en XML-fil för ett Lattes Curriculum eller saknar bibliografiska produktioner/anknytningar; kontrollera exporten på Lattes-plattformen.</li>
+<li><strong>&quot;Konverteringsfel. Kontrollera loggen.&quot;</strong> — XML-filen är skadad eller mappen saknar skrivbehörighet; se detaljerna i NVDA-loggen (<strong>NVDA-menyn → Verktyg → Visa logg</strong>).</li>
+<li><strong>&quot;Kan inte skriva till disk i det här läget.&quot;</strong> — NVDA körs i säkert läge eller kan inte skriva med den aktuella konfigurationen; utför åtgärden i en vanlig session.</li>
+<li><strong>Kortkommandot svarar inte</strong> — kontrollera gesten under <strong>Inmatningsgester</strong> och att tillägget är aktiverat.</li>
+<li><strong>I ORCID visas posterna som &quot;övriga verk&quot;</strong> — det är just anledningen till att tillägget finns: importera <code>.bib</code>-filen endast under <strong>Works</strong> och fyll i Education/Employment manuellt med HTML-guiden.</li>
+</ul>
+<h2 id="9-versionshistorik">9. Versionshistorik</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>Första utgåvan.</li>
+<li>Konverterar Lattes XML till BibTeX (publikationer), ORCID 3.0 XML (utbildning/anställning) och en tillgänglig HTML-guide.</li>
+<li>Hantering av ISSN och DOI, filtrering av platshållarvärden från Lattes samt stöd för postdoktor och yrkesmaster.</li>
+<li>Gränssnitt och handbok översatta till 17 språk.</li>
+</ul>
+<h2 id="10-licens">10. Licens</h2>
+<p>GPL v2 — samma licens som NVDA.</p>
+<h2 id="11-medverkande">11. Medverkande</h2>
+<ul>
+<li>Författare: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+</ul>
+
+    </main>
+</body>
+</html>

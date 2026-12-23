@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattes2Orcid — Gebruikershandleiding</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Naar de hoofdinhoud</a>
+
+    <header role="banner">
+        <h1>Lattes2Orcid — Gebruikershandleiding</h1>
+    </header>
+
+    <nav role="navigation" aria-label="Inhoudsopgave">
+        <h2>Inhoudsopgave</h2>
+        <ul>
+            <li><a href="#1-beschrijving">1. Beschrijving</a></li>
+            <li><a href="#2-vereisten">2. Vereisten</a></li>
+            <li><a href="#3-installatie">3. Installatie</a></li>
+            <li><a href="#4-opdrachten-en-sneltoetsen">4. Opdrachten en sneltoetsen</a></li>
+            <li><a href="#5-stapsgewijs-gebruik">5. Stapsgewijs gebruik</a></li>
+            <li><a href="#6-configuratie">6. Configuratie</a></li>
+            <li><a href="#7-privacy">7. Privacy</a></li>
+            <li><a href="#8-probleemoplossing">8. Probleemoplossing</a></li>
+            <li><a href="#9-versiegeschiedenis">9. Versiegeschiedenis</a></li>
+            <li><a href="#10-licentie">10. Licentie</a></li>
+            <li><a href="#11-credits">11. Credits</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Versie 1.0.0</strong> · Auteur: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/lattes2orcid">Projectpagina</a></p>
+<h2 id="1-beschrijving">1. Beschrijving</h2>
+<p><strong>Lattes2Orcid</strong> (<code>lattes2orcid</code>) converteert het XML-bestand van een <strong>Lattes Curriculum</strong> (CNPq, Brazilië) naar drie bestanden die helpen bij het importeren van de gegevens van de onderzoeker in <strong>ORCID</strong>:</p>
+<ol>
+<li><strong>BibTeX (<code>.bib</code>) met de publicaties</strong> — voor import in ORCID <strong>Works</strong> (Works → Add → Add BibTeX). Alleen de bibliografische producties worden in dit bestand opgenomen.</li>
+<li><strong>ORCID 3.0 XML</strong> met academische opleiding en professionele dienstverbanden — voor gebruik met de ORCID API of als gestructureerde referentie.</li>
+<li><strong>Toegankelijke HTML-gids</strong> — met de gegevens voor Education en Employment klaar om handmatig in ORCID in te vullen, in een koppenstructuur die NVDA leest met <strong>H</strong>, <strong>K</strong> en de pijltoetsen.</li>
+</ol>
+<p>Het hoofddoel is om <strong>publicaties</strong> te scheiden van <strong>affiliaties</strong>, waarmee het veelvoorkomende probleem wordt voorkomen dat Lattes-vermeldingen als &quot;andere werken&quot; in ORCID verschijnen.</p>
+<h2 id="2-vereisten">2. Vereisten</h2>
+<ul>
+<li><strong>NVDA 2026.1 of nieuwer</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 of nieuwer</strong>.</li>
+<li>De <strong>XML-export van uw Lattes Curriculum</strong> (gedownload van het CNPq Lattes-platform).</li>
+<li>Schrijfrechten in de map waarin het XML-bestand staat (de drie bestanden worden ernaast aangemaakt).</li>
+<li><strong>Geen internetverbinding vereist.</strong></li>
+</ul>
+<h2 id="3-installatie">3. Installatie</h2>
+<ol>
+<li>Download het pakket <code>lattes2orcid-1.0.0.nvda-addon</code>.</li>
+<li>Open het bestand rechtstreeks of ga naar <strong>NVDA-menu → Extra → Add-on Store → Installeren vanaf externe bron</strong> en selecteer het gedownloade bestand.</li>
+<li>Bevestig de installatievraag en herstart NVDA wanneer daarom wordt gevraagd.</li>
+<li>Druk op <strong>NVDA+Shift+Alt+L</strong> om te starten.</li>
+</ol>
+<p>Om de add-on later te verwijderen: <strong>NVDA-menu → Extra → Add-on Store → Geïnstalleerde add-ons → Lattes2Orcid → Verwijderen</strong>.</p>
+<h2 id="4-opdrachten-en-sneltoetsen">4. Opdrachten en sneltoetsen</h2>
+<table>
+<thead>
+<tr>
+<th>Sneltoets</th>
+<th>Categorie</th>
+<th>Actie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Alt+L</strong></td>
+<td>Lattes2Orcid</td>
+<td>Opent de bestandsselectie om het Lattes XML-bestand te kiezen.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Opmerking.</strong> In oudere versies was de sneltoets <strong>NVDA+L</strong>, wat bij de <em>Laptop</em>-toetsenbordindeling van NVDA de standaardopdracht is om de huidige regel voor te lezen. De sneltoets is gewijzigd naar <strong>NVDA+Shift+Alt+L</strong> om dit conflict te vermijden. U kunt elke andere invoerhandeling instellen via <strong>NVDA-menu → Opties → Invoerhandelingen → Lattes2Orcid</strong>.</p>
+</blockquote>
+<h2 id="5-stapsgewijs-gebruik">5. Stapsgewijs gebruik</h2>
+<ol>
+<li>Exporteer de XML van uw Lattes Curriculum vanaf het CNPq Lattes-platform en sla deze op uw computer op (bijvoorbeeld <code>4629884576807167.xml</code>).</li>
+<li>Druk op <strong>NVDA+Shift+Alt+L</strong>. Het dialoogvenster voor bestandsselectie wordt geopend.</li>
+<li>Kies het XML-bestand en druk op <strong>Enter</strong>.</li>
+<li>De add-on meldt <code>Lattes wordt geconverteerd naar ORCID...</code> en werkt op de achtergrond.</li>
+<li>Wanneer de conversie klaar is, worden er drie bestanden aangemaakt <strong>in dezelfde map als het XML-bestand</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Bestand</th>
+<th>Inhoud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;naam&gt;_publicacoes.bib</code></td>
+<td>BibTeX met de publicaties (importeren in ORCID Works)</td>
+</tr>
+<tr>
+<td><code>&lt;naam&gt;_orcid_afiliacoes.xml</code></td>
+<td>ORCID 3.0 XML met Education en Employment</td>
+</tr>
+<tr>
+<td><code>&lt;naam&gt;_guia_orcid.html</code></td>
+<td>Toegankelijke HTML-gids om handmatig in te vullen</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>NVDA meldt <code>Voltooid: N publicaties, M affiliaties.</code> en toont een rapport met het aantal vermeldingen en het pad van elk bestand, met de vraag of u de map wilt openen. Kies <strong>Ja</strong> om deze in Windows Verkenner te openen.</li>
+</ol>
+<h3 id="51-voorbeeld-met-een-echt-curriculum">5.1 Voorbeeld met een echt curriculum</h3>
+<p>Met het XML-bestand <code>4629884576807167.xml</code> (7 publicaties, 6 opleidingsvermeldingen en 8 dienstverbanden) maakt de add-on het volgende aan:</p>
+<ul>
+<li><code>4629884576807167_publicacoes.bib</code> — 7 BibTeX-vermeldingen (<code>@article</code>, <code>@inproceedings</code>, <code>@incollection</code>, <code>@mastersthesis</code>...);</li>
+<li><code>4629884576807167_orcid_afiliacoes.xml</code> — 6 opleidingsvermeldingen en 8 dienstverbanden;</li>
+<li><code>4629884576807167_guia_orcid.html</code> — de gids met dezelfde gegevens.</li>
+</ul>
+<blockquote>
+<p><strong>Tip.</strong> Het <code>.bib</code>-bestand vermeldt zijn eigen naam in de HTML-gids (bijvoorbeeld <code>4629884576807167_publicacoes.bib</code>), zodat er geen twijfel bestaat over welk bestand u in ORCID moet selecteren.</p>
+</blockquote>
+<h3 id="52-wat-wordt-geconverteerd-naar-bibtex">5.2 Wat wordt geconverteerd naar BibTeX</h3>
+<table>
+<thead>
+<tr>
+<th>Lattes-productie</th>
+<th>BibTeX-type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tijdschriftartikel</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Bijdrage op een evenement (proceedings)</td>
+<td><code>@inproceedings</code></td>
+</tr>
+<tr>
+<td>Boekhoofdstuk</td>
+<td><code>@incollection</code></td>
+</tr>
+<tr>
+<td>Boek</td>
+<td><code>@book</code></td>
+</tr>
+<tr>
+<td>Tekst in krant/tijdschrift</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Proefschrift / scriptie</td>
+<td><code>@phdthesis</code> / <code>@mastersthesis</code></td>
+</tr>
+</tbody>
+</table>
+<p>Elke vermelding bevat titel, jaar, auteurs (geconverteerd naar <code>Achternaam, Voornaam</code>), tijdschrift/booktitle, volume, nummer (aflevering of reeks), pagina's, ISSN, DOI, URL en notitie (ISBN, datum of aard, indien aanwezig).</p>
+<blockquote>
+<p><strong>Opmerking.</strong> Alleen bibliografische producties worden geconverteerd. Technische producties (software, octrooien, producten) zijn niet inbegrepen in deze versie.</p>
+</blockquote>
+<h3 id="53-wat-wordt-opgenomen-in-de-orcid-xml-en-de-html-gids">5.3 Wat wordt opgenomen in de ORCID XML en de HTML-gids</h3>
+<ul>
+<li><strong>Education:</strong> bachelor, specialisatie, master, doctoraat, postdoctoraal, professionele master — met instelling, opleiding, begin- en eindjaar (leeg indien nog lopend).</li>
+<li><strong>Employment:</strong> instelling en functie (de Lattes-invulvelden <code>OUTRO-ENQUADRAMENTO-FUNCIONAL-INFORMADO</code>, <code>ENQUADRAMENTO-FUNCIONAL</code>, <code>OUTRO-VINCULO-INFORMADO</code>, <code>TIPO-DE-VINCULO</code> worden in deze volgorde gebruikt; Lattes-markeerwaarden zoals <code>LIVRE</code> worden genegeerd).</li>
+</ul>
+<blockquote>
+<p><strong>Opmerking.</strong> De <strong>webinterface</strong> van ORCID accepteert geen XML-import voor Education en Employment. Gebruik de <strong>HTML-gids</strong> om deze handmatig in te vullen — de gids vermeldt elke invoer met Organization, Department, Degree/Role, Start en End, klaar om te kopiëren en te plakken. De XML is bedoeld voor de ORCID API en als gestructureerde referentie.</p>
+</blockquote>
+<h2 id="6-configuratie">6. Configuratie</h2>
+<p>Er is geen instellingenpaneel: de add-on heeft geen opties om te configureren. De sneltoets kan worden gewijzigd via <strong>NVDA-menu → Opties → Invoerhandelingen → Lattes2Orcid</strong>.</p>
+<h2 id="7-privacy">7. Privacy</h2>
+<p>De add-on werkt offline: hij leest alleen het XML-bestand dat u hebt geselecteerd en schrijft de drie bestanden ernaast. Hij maakt geen verbinding met het internet en verstuurt nergens gegevens naartoe.</p>
+<h2 id="8-probleemoplossing">8. Probleemoplossing</h2>
+<ul>
+<li><strong>&quot;Selecteer het Lattes XML-bestand&quot;</strong> — het dialoogvenster opende leeg; controleer of het XML-bestand op schijf is opgeslagen.</li>
+<li><strong>&quot;Geen vermeldingen gevonden in het XML-bestand.&quot;</strong> — het bestand is geen Lattes Curriculum XML of bevat geen bibliografische producties/affiliaties; controleer de export op het Lattes-platform.</li>
+<li><strong>&quot;Conversiefout. Controleer het logboek.&quot;</strong> — het XML-bestand is beschadigd of de map heeft geen schrijfrechten; bekijk de details in het NVDA-logboek (<strong>NVDA-menu → Extra → Logboek weergeven</strong>).</li>
+<li><strong>&quot;Kan in deze modus niet naar schijf schrijven.&quot;</strong> — NVDA staat in de beveiligde modus of kan met de huidige configuratie niet schrijven; voer dit uit in een normale sessie.</li>
+<li><strong>De sneltoets reageert niet</strong> — controleer de invoerhandeling in <strong>Invoerhandelingen</strong> en ga na of de add-on is ingeschakeld.</li>
+<li><strong>In ORCID verschijnen de vermeldingen als &quot;andere werken&quot;</strong> — dat is precies de reden voor deze add-on: importeer het <code>.bib</code>-bestand alleen in <strong>Works</strong> en vul Education/Employment handmatig in met behulp van de HTML-gids.</li>
+</ul>
+<h2 id="9-versiegeschiedenis">9. Versiegeschiedenis</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>Eerste uitgave.</li>
+<li>Converteert de Lattes XML naar BibTeX (publicaties), ORCID 3.0 XML (opleiding/dienstverbanden) en een toegankelijke HTML-gids.</li>
+<li>Verwerking van ISSN en DOI, filtering van Lattes-markeerwaarden, ondersteuning voor postdoctoraal en professionele master.</li>
+<li>Interface en handleiding vertaald in 17 talen.</li>
+</ul>
+<h2 id="10-licentie">10. Licentie</h2>
+<p>GPL v2 — dezelfde licentie als NVDA.</p>
+<h2 id="11-credits">11. Credits</h2>
+<ul>
+<li>Auteur: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+</ul>
+
+    </main>
+</body>
+</html>

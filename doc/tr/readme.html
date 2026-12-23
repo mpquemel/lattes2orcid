@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattes2Orcid — Kullanıcı Kılavuzu</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
+
+    <header role="banner">
+        <h1>Lattes2Orcid — Kullanıcı Kılavuzu</h1>
+    </header>
+
+    <nav role="navigation" aria-label="İçindekiler">
+        <h2>İçindekiler</h2>
+        <ul>
+            <li><a href="#1-açıklama">1. Açıklama</a></li>
+            <li><a href="#2-gereksinimler">2. Gereksinimler</a></li>
+            <li><a href="#3-kurulum">3. Kurulum</a></li>
+            <li><a href="#4-komutlar-ve-klavye-kısayolları">4. Komutlar ve Klavye Kısayolları</a></li>
+            <li><a href="#5-adım-adım-kullanım">5. Adım adım kullanım</a></li>
+            <li><a href="#6-yapılandırma">6. Yapılandırma</a></li>
+            <li><a href="#7-gizlilik">7. Gizlilik</a></li>
+            <li><a href="#8-sorun-giderme">8. Sorun Giderme</a></li>
+            <li><a href="#9-sürüm-geçmişi">9. Sürüm Geçmişi</a></li>
+            <li><a href="#10-lisans">10. Lisans</a></li>
+            <li><a href="#11-emeği-geçenler">11. Emeği Geçenler</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Sürüm 1.0.0</strong> · Yazar: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/lattes2orcid">Proje sayfası</a></p>
+<h2 id="1-açıklama">1. Açıklama</h2>
+<p><strong>Lattes2Orcid</strong> (<code>lattes2orcid</code>), bir <strong>Lattes Curriculum</strong> (CNPq, Brezilya) XML dosyasını, araştırmacının verilerini <strong>ORCID</strong> platformuna aktarmaya yardımcı olan üç dosyaya dönüştürür:</p>
+<ol>
+<li><strong>Yayınları içeren BibTeX (<code>.bib</code>)</strong> — ORCID <strong>Works</strong> bölümüne içe aktarmak için (Works → Add → Add BibTeX). Bu dosyaya yalnızca bibliyografik üretimler dahil edilir.</li>
+<li><strong>ORCID 3.0 XML</strong>, akademik eğitim ve mesleki çalışma bilgileriyle — ORCID API ile kullanım veya yapılandırılmış bir referans için.</li>
+<li><strong>Erişilebilir HTML kılavuzu</strong> — Education ve Employment verilerini ORCID üzerinde manuel olarak doldurmaya hazır biçimde ve NVDA'nın <strong>H</strong>, <strong>K</strong> ve yön tuşlarıyla okuyabileceği bir başlık yapısında sunar.</li>
+</ol>
+<p>Temel amaç, <strong>yayınları</strong> <strong>kurumsal bağlantılardan</strong> ayırarak Lattes kayıtlarının ORCID'de &quot;diğer çalışmalar&quot; olarak görünmesi gibi yaygın bir sorunu önlemektir.</p>
+<h2 id="2-gereksinimler">2. Gereksinimler</h2>
+<ul>
+<li><strong>NVDA 2026.1 veya üzeri</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 veya üzeri</strong>.</li>
+<li><strong>Lattes Curriculum XML dışa aktarımınız</strong> (CNPq Lattes platformundan indirilmiş).</li>
+<li>XML dosyasının bulunduğu klasörde yazma izni (üç dosya bu dosyanın yanına oluşturulur).</li>
+<li><strong>İnternet bağlantısı gerekmez.</strong></li>
+</ul>
+<h2 id="3-kurulum">3. Kurulum</h2>
+<ol>
+<li><code>lattes2orcid-1.0.0.nvda-addon</code> paketini indirin.</li>
+<li>Dosyayı doğrudan açın veya <strong>NVDA menüsü → Araçlar → Eklenti Mağazası → Harici kaynaktan yükle</strong> yolunu izleyip indirdiğiniz dosyayı seçin.</li>
+<li>Kurulum onayını kabul edin ve istendiğinde NVDA'yı yeniden başlatın.</li>
+<li>Başlatmak için <strong>NVDA+Shift+Alt+L</strong> tuşlarına basın.</li>
+</ol>
+<p>Daha sonra kaldırmak için: <strong>NVDA menüsü → Araçlar → Eklenti Mağazası → Yüklü eklentiler → Lattes2Orcid → Kaldır</strong>.</p>
+<h2 id="4-komutlar-ve-klavye-kısayolları">4. Komutlar ve Klavye Kısayolları</h2>
+<table>
+<thead>
+<tr>
+<th>Kısayol</th>
+<th>Kategori</th>
+<th>Eylem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Alt+L</strong></td>
+<td>Lattes2Orcid</td>
+<td>Lattes XML dosyasını seçmek için dosya seçiciyi açar.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Not.</strong> Eski sürümlerde kısayol <strong>NVDA+L</strong> idi; ancak bu kısayol NVDA <em>Laptop</em> klavye düzeninde geçerli satırı okuma yerleşik komutudur. Bu çakışmayı önlemek için kısayol <strong>NVDA+Shift+Alt+L</strong> olarak değiştirildi. <strong>NVDA menüsü → Tercihler → Girdi Hareketleri → Lattes2Orcid</strong> yolundan başka bir hareket atayabilirsiniz.</p>
+</blockquote>
+<h2 id="5-adım-adım-kullanım">5. Adım adım kullanım</h2>
+<ol>
+<li>CNPq Lattes platformundan Lattes Curriculum XML dosyanızı dışa aktarın ve bilgisayarınıza kaydedin (örneğin <code>4629884576807167.xml</code>).</li>
+<li><strong>NVDA+Shift+Alt+L</strong> tuşlarına basın. Dosya seçim iletişim kutusu açılır.</li>
+<li>XML dosyasını seçin ve <strong>Enter</strong> tuşuna basın.</li>
+<li>Eklenti <code>Lattes, ORCID'e dönüştürülüyor...</code> duyurusunu yapar ve arka planda çalışır.</li>
+<li>İşlem tamamlandığında, <strong>XML ile aynı klasörde</strong> üç dosya oluşturulur:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;ad&gt;_publicacoes.bib</code></td>
+<td>Yayınları içeren BibTeX (ORCID Works bölümüne içe aktarılır)</td>
+</tr>
+<tr>
+<td><code>&lt;ad&gt;_orcid_afiliacoes.xml</code></td>
+<td>Education ve Employment bilgilerini içeren ORCID 3.0 XML</td>
+</tr>
+<tr>
+<td><code>&lt;ad&gt;_guia_orcid.html</code></td>
+<td>Manuel doldurma için erişilebilir HTML kılavuzu</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>NVDA <code>Tamamlandı: N yayın, M kurumsal bağlantı.</code> duyurusunu yapar, kayıt sayısını ve her dosyanın yolunu içeren bir rapor göstererek klasörü açmak isteyip istemediğinizi sorar. Windows Gezgini'nde açmak için <strong>Evet</strong> seçeneğini seçin.</li>
+</ol>
+<h3 id="51-gerçek-bir-özgeçmiş-örneği">5.1 Gerçek bir özgeçmiş örneği</h3>
+<p><code>4629884576807167.xml</code> dosyasıyla (7 yayın, 6 eğitim kaydı ve 8 çalışma kaydı) eklenti şu dosyaları oluşturur:</p>
+<ul>
+<li><code>4629884576807167_publicacoes.bib</code> — 7 BibTeX kaydı (<code>@article</code>, <code>@inproceedings</code>, <code>@incollection</code>, <code>@mastersthesis</code>...);</li>
+<li><code>4629884576807167_orcid_afiliacoes.xml</code> — 6 eğitim kaydı ve 8 çalışma kaydı;</li>
+<li><code>4629884576807167_guia_orcid.html</code> — aynı verileri içeren kılavuz.</li>
+</ul>
+<blockquote>
+<p><strong>İpucu.</strong> HTML kılavuzunda <code>.bib</code> dosyasının adı doğrudan belirtilir (örneğin <code>4629884576807167_publicacoes.bib</code>), böylece ORCID'de hangi dosyayı seçeceğiniz konusunda tereddüt yaşamazsınız.</p>
+</blockquote>
+<h3 id="52-bibtexe-neler-dönüştürülür">5.2 BibTeX'e neler dönüştürülür</h3>
+<table>
+<thead>
+<tr>
+<th>Lattes üretimi</th>
+<th>BibTeX türü</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dergide makale</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Etkinlik bildirisi (bildiri kitabı)</td>
+<td><code>@inproceedings</code></td>
+</tr>
+<tr>
+<td>Kitap bölümü</td>
+<td><code>@incollection</code></td>
+</tr>
+<tr>
+<td>Kitap</td>
+<td><code>@book</code></td>
+</tr>
+<tr>
+<td>Gazete/dergi yazısı</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Doktora / yüksek lisans tezi</td>
+<td><code>@phdthesis</code> / <code>@mastersthesis</code></td>
+</tr>
+</tbody>
+</table>
+<p>Her kayıt başlık, yıl, yazarlar (<code>Soyad, Ad</code> biçimine dönüştürülür), dergi/kitap adı, cilt, sayı (fasikül veya seri), sayfalar, ISSN, DOI, URL ve not (varsa ISBN, tarih veya tür) bilgilerini içerir.</p>
+<blockquote>
+<p><strong>Not.</strong> Yalnızca bibliyografik üretimler dönüştürülür. Teknik üretimler (yazılım, patent, ürünler) bu sürümde yer almaz.</p>
+</blockquote>
+<h3 id="53-orcid-xml-ve-html-kılavuzuna-neler-dahil-edilir">5.3 ORCID XML ve HTML kılavuzuna neler dahil edilir</h3>
+<ul>
+<li><strong>Education:</strong> lisans, uzmanlık, yüksek lisans, doktora, doktora sonrası, mesleki yüksek lisans — kurum, bölüm/program, başlangıç ve bitiş yılıyla birlikte (devam ediyorsa bitiş yılı boş bırakılır).</li>
+<li><strong>Employment:</strong> kurum ve görev (Lattes doldurma alanları olan <code>OUTRO-ENQUADRAMENTO-FUNCIONAL-INFORMADO</code>, <code>ENQUADRAMENTO-FUNCIONAL</code>, <code>OUTRO-VINCULO-INFORMADO</code>, <code>TIPO-DE-VINCULO</code> bu sırayla kullanılır; <code>LIVRE</code> gibi Lattes yer tutucu değerleri yok sayılır).</li>
+</ul>
+<blockquote>
+<p><strong>Not.</strong> ORCID <strong>web arayüzü</strong>, Education ve Employment için XML içe aktarımını desteklemez. Bunları manuel olarak doldurmak için <strong>HTML kılavuzunu</strong> kullanın — kılavuz her kaydı kopyalayıp yapıştırmaya hazır biçimde Organization, Department, Degree/Role, Start ve End alanlarıyla listeler. XML dosyası ise ORCID API için ve yapılandırılmış bir referans olarak kullanılır.</p>
+</blockquote>
+<h2 id="6-yapılandırma">6. Yapılandırma</h2>
+<p>Ayarlar paneli yoktur: eklentinin yapılandırılacak bir seçeneği bulunmaz. Kısayol, <strong>NVDA menüsü → Tercihler → Girdi Hareketleri → Lattes2Orcid</strong> yolundan değiştirilebilir.</p>
+<h2 id="7-gizlilik">7. Gizlilik</h2>
+<p>Eklenti çevrimdışı çalışır: yalnızca seçtiğiniz XML dosyasını okur ve üç dosyayı onun yanına yazar. İnternete bağlanmaz ve hiçbir yere veri göndermez.</p>
+<h2 id="8-sorun-giderme">8. Sorun Giderme</h2>
+<ul>
+<li><strong>&quot;Lattes XML dosyasını seçin&quot;</strong> — iletişim kutusu boş açılmıştır; XML dosyasının diske kaydedildiğinden emin olun.</li>
+<li><strong>&quot;XML dosyasında kayıt bulunamadı.&quot;</strong> — dosya bir Lattes Curriculum XML dosyası değildir veya bibliyografik üretim/kurumsal bağlantı içermemektedir; Lattes platformundaki dışa aktarımı doğrulayın.</li>
+<li><strong>&quot;Dönüştürme hatası. Günlüğü kontrol edin.&quot;</strong> — XML dosyası bozuktur veya klasörde yazma izni yoktur; ayrıntılar için NVDA günlüğüne bakın (<strong>NVDA menüsü → Araçlar → Günlüğü görüntüle</strong>).</li>
+<li><strong>&quot;Bu modda diske yazılamıyor.&quot;</strong> — NVDA güvenli moddadır veya geçerli yapılandırmayla yazma yapamıyordur; işlemi normal oturumda gerçekleştirin.</li>
+<li><strong>Kısayol yanıt vermiyor</strong> — <strong>Girdi Hareketleri</strong> bölümünden hareketi ve eklentinin etkin olduğunu doğrulayın.</li>
+<li><strong>ORCID'de kayıtlar &quot;diğer çalışmalar&quot; olarak görünüyor</strong> — eklentinin amacı zaten budur: <code>.bib</code> dosyasını yalnızca <strong>Works</strong> bölümüne içe aktarın ve Education/Employment bilgilerini HTML kılavuzuyla manuel olarak doldurun.</li>
+</ul>
+<h2 id="9-sürüm-geçmişi">9. Sürüm Geçmişi</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>İlk sürüm.</li>
+<li>Lattes XML dosyasını BibTeX (yayınlar), ORCID 3.0 XML (eğitim/çalışma) ve erişilebilir HTML kılavuzuna dönüştürür.</li>
+<li>ISSN ve DOI işleme, Lattes yer tutucu değerlerini filtreleme, doktora sonrası ve mesleki yüksek lisans desteği.</li>
+<li>Arayüz ve kullanıcı kılavuzu 17 dile çevrildi.</li>
+</ul>
+<h2 id="10-lisans">10. Lisans</h2>
+<p>GPL v2 — NVDA ile aynı lisans.</p>
+<h2 id="11-emeği-geçenler">11. Emeği Geçenler</h2>
+<ul>
+<li>Yazar: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+</ul>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattes2Orcid — Podręcznik użytkownika</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Przejdź do głównej treści</a>
+
+    <header role="banner">
+        <h1>Lattes2Orcid — Podręcznik użytkownika</h1>
+    </header>
+
+    <nav role="navigation" aria-label="Spis treści">
+        <h2>Spis treści</h2>
+        <ul>
+            <li><a href="#1-opis">1. Opis</a></li>
+            <li><a href="#2-wymagania">2. Wymagania</a></li>
+            <li><a href="#3-instalacja">3. Instalacja</a></li>
+            <li><a href="#4-polecenia-i-skróty-klawiszowe">4. Polecenia i skróty klawiszowe</a></li>
+            <li><a href="#5-instrukcja-użycia-krok-po-kroku">5. Instrukcja użycia krok po kroku</a></li>
+            <li><a href="#6-konfiguracja">6. Konfiguracja</a></li>
+            <li><a href="#7-prywatność">7. Prywatność</a></li>
+            <li><a href="#8-rozwiązywanie-problemów">8. Rozwiązywanie problemów</a></li>
+            <li><a href="#9-historia-wersji">9. Historia wersji</a></li>
+            <li><a href="#10-licencja">10. Licencja</a></li>
+            <li><a href="#11-autorzy">11. Autorzy</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>Wersja 1.0.0</strong> · Autor: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/lattes2orcid">Strona projektu</a></p>
+<h2 id="1-opis">1. Opis</h2>
+<p><strong>Lattes2Orcid</strong> (<code>lattes2orcid</code>) konwertuje plik XML życiorysu <strong>Lattes Curriculum</strong> (CNPq, Brazylia) na trzy pliki, które ułatwiają import danych badacza do serwisu <strong>ORCID</strong>:</p>
+<ol>
+<li><strong>BibTeX (<code>.bib</code>) z publikacjami</strong> — do zaimportowania w sekcji ORCID <strong>Works</strong> (Works → Add → Add BibTeX). Do tego pliku trafiają wyłącznie publikacje bibliograficzne.</li>
+<li><strong>XML ORCID 3.0</strong> z wykształceniem akademickim i zatrudnieniem zawodowym — do wykorzystania z ORCID API lub jako ustrukturyzowany materiał referencyjny.</li>
+<li><strong>Dostępny przewodnik HTML</strong> — z danymi dla sekcji Education i Employment gotowymi do ręcznego wpisania w ORCID, ułożonymi w strukturze nagłówków, którą NVDA odczytuje klawiszami <strong>H</strong>, <strong>K</strong> oraz strzałkami.</li>
+</ol>
+<p>Głównym celem dodatku jest oddzielenie <strong>publikacji</strong> od <strong>afiliacji</strong>, co pozwala uniknąć częstego problemu pojawiania się wpisów z Lattes jako „inne prace” w ORCID.</p>
+<h2 id="2-wymagania">2. Wymagania</h2>
+<ul>
+<li><strong>NVDA 2026.1 lub nowsza</strong> (Python 3.13, 64-bit).</li>
+<li><strong>Windows 10 lub nowszy</strong>.</li>
+<li><strong>Eksport XML Twojego Lattes Curriculum</strong> (pobrany z platformy Lattes CNPq).</li>
+<li>Uprawnienia do zapisu w folderze z plikiem XML (trzy wygenerowane pliki są tworzone obok niego).</li>
+<li><strong>Połączenie z internetem nie jest wymagane.</strong></li>
+</ul>
+<h2 id="3-instalacja">3. Instalacja</h2>
+<ol>
+<li>Pobierz pakiet <code>lattes2orcid-1.0.0.nvda-addon</code>.</li>
+<li>Otwórz plik bezpośrednio lub przejdź do <strong>Menu NVDA → Narzędzia → Sklep z dodatkami → Zainstaluj z zewnętrznego źródła</strong> i wybierz pobrany plik.</li>
+<li>Potwierdź komunikat instalacji i uruchom ponownie NVDA, gdy pojawi się takie pytanie.</li>
+<li>Naciśnij <strong>NVDA+Shift+Alt+L</strong>, aby rozpocząć.</li>
+</ol>
+<p>Aby usunąć dodatek później: <strong>Menu NVDA → Narzędzia → Sklep z dodatkami → Zainstalowane dodatki → Lattes2Orcid → Usuń</strong>.</p>
+<h2 id="4-polecenia-i-skróty-klawiszowe">4. Polecenia i skróty klawiszowe</h2>
+<table>
+<thead>
+<tr>
+<th>Skrót</th>
+<th>Kategoria</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Alt+L</strong></td>
+<td>Lattes2Orcid</td>
+<td>Otwiera okno wyboru pliku XML Lattes.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Uwaga.</strong> W starszych wersjach skrótem było <strong>NVDA+L</strong>, co w układzie klawiatury NVDA <em>Laptop</em> jest wbudowanym poleceniem odczytu bieżącej linii. Skrót zmieniono na <strong>NVDA+Shift+Alt+L</strong>, aby uniknąć tego konfliktu. Możesz przypisać dowolny inny gest w <strong>Menu NVDA → Ustawienia → Zdarzenia wejścia → Lattes2Orcid</strong>.</p>
+</blockquote>
+<h2 id="5-instrukcja-użycia-krok-po-kroku">5. Instrukcja użycia krok po kroku</h2>
+<ol>
+<li>Wyeksportuj plik XML swojego Lattes Curriculum z platformy Lattes CNPq i zapisz go na komputerze (na przykład <code>4629884576807167.xml</code>).</li>
+<li>Naciśnij <strong>NVDA+Shift+Alt+L</strong>. Otworzy się okno wyboru pliku.</li>
+<li>Wybierz plik XML i naciśnij <strong>Enter</strong>.</li>
+<li>Dodatek oznajmia <code>Konwertowanie Lattes do ORCID...</code> i pracuje w tle.</li>
+<li>Po zakończeniu tworzone są trzy pliki <strong>w tym samym folderze co plik XML</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Plik</th>
+<th>Zawartość</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;nazwa&gt;_publicacoes.bib</code></td>
+<td>BibTeX z publikacjami (do importu w ORCID Works)</td>
+</tr>
+<tr>
+<td><code>&lt;nazwa&gt;_orcid_afiliacoes.xml</code></td>
+<td>XML ORCID 3.0 z sekcjami Education i Employment</td>
+</tr>
+<tr>
+<td><code>&lt;nazwa&gt;_guia_orcid.html</code></td>
+<td>Dostępny przewodnik HTML do ręcznego wypełnienia</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>NVDA oznajmia <code>Zakończono: N publikacji, M afiliacji.</code> i wyświetla raport z liczbą wpisów oraz ścieżką każdego pliku, pytając, czy chcesz otworzyć folder. Wybierz <strong>Tak</strong>, aby otworzyć go w Eksploratorze Windows.</li>
+</ol>
+<h3 id="51-przykład-na-rzeczywistym-życiorysie">5.1 Przykład na rzeczywistym życiorysie</h3>
+<p>Dla pliku XML <code>4629884576807167.xml</code> (7 publikacji, 6 wpisów wykształcenia i 8 wpisów zatrudnienia) dodatek tworzy:</p>
+<ul>
+<li><code>4629884576807167_publicacoes.bib</code> — 7 wpisów BibTeX (<code>@article</code>, <code>@inproceedings</code>, <code>@incollection</code>, <code>@mastersthesis</code>...);</li>
+<li><code>4629884576807167_orcid_afiliacoes.xml</code> — 6 wpisów wykształcenia i 8 wpisów zatrudnienia;</li>
+<li><code>4629884576807167_guia_orcid.html</code> — przewodnik z tymi samymi danymi.</li>
+</ul>
+<blockquote>
+<p><strong>Wskazówka.</strong> Przewodnik HTML podaje dokładną nazwę pliku <code>.bib</code> (na przykład <code>4629884576807167_publicacoes.bib</code>), więc nie ma wątpliwości, który plik wybrać w ORCID.</p>
+</blockquote>
+<h3 id="52-co-jest-konwertowane-do-bibtex">5.2 Co jest konwertowane do BibTeX</h3>
+<table>
+<thead>
+<tr>
+<th>Publikacja Lattes</th>
+<th>Typ BibTeX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artykuł w czasopiśmie</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Referat konferencyjny (materiały pokonferencyjne)</td>
+<td><code>@inproceedings</code></td>
+</tr>
+<tr>
+<td>Rozdział w książce</td>
+<td><code>@incollection</code></td>
+</tr>
+<tr>
+<td>Książka</td>
+<td><code>@book</code></td>
+</tr>
+<tr>
+<td>Tekst w gazecie/czasopiśmie</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>Praca doktorska / magisterska</td>
+<td><code>@phdthesis</code> / <code>@mastersthesis</code></td>
+</tr>
+</tbody>
+</table>
+<p>Każdy wpis zawiera tytuł, rok, autorów (przekonwertowanych do formatu <code>Nazwisko, Imię</code>), czasopismo/tytuł książki, tom, numer (zeszyt lub serię), strony, ISSN, DOI, URL oraz notatkę (ISBN, datę lub charakter pracy, jeśli są dostępne).</p>
+<blockquote>
+<p><strong>Uwaga.</strong> Konwertowane są wyłącznie publikacje bibliograficzne. Dorobek techniczny (oprogramowanie, patenty, produkty) nie jest uwzględniany w tej wersji.</p>
+</blockquote>
+<h3 id="53-co-trafia-do-pliku-xml-orcid-i-przewodnika-html">5.3 Co trafia do pliku XML ORCID i przewodnika HTML</h3>
+<ul>
+<li><strong>Education:</strong> studia licencjackie/inżynierskie, studia podyplomowe/specjalizacja, studia magisterskie, doktorat, staż podoktorski, studia magisterskie zawodowe — z instytucją, kierunkiem oraz rokiem rozpoczęcia i zakończenia (puste pole, jeśli w trakcie).</li>
+<li><strong>Employment:</strong> instytucja i stanowisko (pola Lattes <code>OUTRO-ENQUADRAMENTO-FUNCIONAL-INFORMADO</code>, <code>ENQUADRAMENTO-FUNCIONAL</code>, <code>OUTRO-VINCULO-INFORMADO</code>, <code>TIPO-DE-VINCULO</code> są używane w tej kolejności; wartości zastępcze Lattes, takie jak <code>LIVRE</code>, są pomijane).</li>
+</ul>
+<blockquote>
+<p><strong>Uwaga.</strong> <strong>Interfejs przeglądarkowy</strong> ORCID nie obsługuje importu plików XML dla sekcji Education i Employment. Użyj <strong>przewodnika HTML</strong>, aby wpisać je ręcznie — przewodnik zawiera każdy wpis z polami Organization, Department, Degree/Role, Start i End, gotowymi do skopiowania i wklejenia. Plik XML służy do pracy z ORCID API oraz jako ustrukturyzowany materiał referencyjny.</p>
+</blockquote>
+<h2 id="6-konfiguracja">6. Konfiguracja</h2>
+<p>Dodatek nie ma panelu ustawień ani opcji do konfiguracji. Skrót klawiszowy można zmienić w <strong>Menu NVDA → Ustawienia → Zdarzenia wejścia → Lattes2Orcid</strong>.</p>
+<h2 id="7-prywatność">7. Prywatność</h2>
+<p>Dodatek działa w trybie offline: odczytuje wyłącznie wskazany plik XML i zapisuje trzy pliki obok niego. Nie łączy się z internetem i nigdzie nie wysyła żadnych danych.</p>
+<h2 id="8-rozwiązywanie-problemów">8. Rozwiązywanie problemów</h2>
+<ul>
+<li><strong>&quot;Wybierz plik XML Lattes&quot;</strong> — okno dialogowe otworzyło się puste; upewnij się, że plik XML jest zapisany na dysku.</li>
+<li><strong>&quot;Nie znaleziono wpisów w pliku XML.&quot;</strong> — plik nie jest plikiem XML Lattes Curriculum lub nie zawiera publikacji bibliograficznych ani afiliacji; sprawdź eksport na platformie Lattes.</li>
+<li><strong>&quot;Błąd konwersji. Sprawdź log.&quot;</strong> — plik XML jest uszkodzony lub folder nie ma uprawnień do zapisu; sprawdź szczegóły w logu NVDA (<strong>Menu NVDA → Narzędzia → Podgląd logu</strong>).</li>
+<li><strong>&quot;Nie można zapisać na dysku w tym trybie.&quot;</strong> — NVDA działa w trybie bezpiecznym lub nie może zapisywać przy bieżącej konfiguracji; wykonaj tę operację w zwykłej sesji.</li>
+<li><strong>Skrót klawiszowy nie reaguje</strong> — sprawdź gest w oknie <strong>Zdarzenia wejścia</strong> i upewnij się, że dodatek jest włączony.</li>
+<li><strong>W ORCID wpisy pojawiają się jako „inne prace”</strong> — właśnie dlatego powstał ten dodatek: importuj plik <code>.bib</code> wyłącznie w sekcji <strong>Works</strong>, a sekcje Education/Employment uzupełnij ręcznie za pomocą przewodnika HTML.</li>
+</ul>
+<h2 id="9-historia-wersji">9. Historia wersji</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>Pierwsze wydanie.</li>
+<li>Konwertuje plik XML Lattes na BibTeX (publikacje), XML ORCID 3.0 (Education/Employment) oraz dostępny przewodnik HTML.</li>
+<li>Obsługa ISSN i DOI, filtrowanie wartości zastępczych Lattes, wsparcie dla staży podoktorskich i studiów magisterskich zawodowych.</li>
+<li>Interfejs i podręcznik przetłumaczone na 17 języków.</li>
+</ul>
+<h2 id="10-licencja">10. Licencja</h2>
+<p>GPL v2 — taka sama licencja jak w przypadku NVDA.</p>
+<h2 id="11-autorzy">11. Autorzy</h2>
+<ul>
+<li>Autor: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+</ul>
+
+    </main>
+</body>
+</html>

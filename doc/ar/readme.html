@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattes2Orcid — دليل المستخدم</title>
+    <style>
+:root { --primary: #0056b3; --text: #222; --bg: #fafafa; --code-bg: #f0f0f0; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; line-height: 1.8; max-width: 860px; margin: 0 auto; padding: 20px; background: var(--bg); color: var(--text); }
+h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 8px; }
+h2 { color: var(--primary); margin-top: 34px; }
+h3 { color: #333; }
+a { color: var(--primary); }
+a:focus, a:hover { text-decoration: none; outline: 2px solid var(--primary); }
+code, kbd { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+kbd { border: 1px solid #ccc; box-shadow: 0 1px 0 #ccc; }
+pre { background: var(--code-bg); padding: 12px; border-radius: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+ul, ol { margin: 10px 0; padding-left: 22px; }
+li { margin: 6px 0; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.warning { background: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 15px 0; border-radius: 4px; }
+.tip { background: #d1e7dd; border-left: 4px solid #198754; padding: 12px; margin: 15px 0; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) { background: #f4f4f4; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--primary); color: #fff; padding: 8px; text-decoration: none; }
+.skip-link:focus { top: 0; }
+nav ul { list-style: none; padding: 0; }
+nav li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى الرئيسي</a>
+
+    <header role="banner">
+        <h1>Lattes2Orcid — دليل المستخدم</h1>
+    </header>
+
+    <nav role="navigation" aria-label="جدول المحتويات">
+        <h2>جدول المحتويات</h2>
+        <ul>
+            <li><a href="#1-الوصف">1. الوصف</a></li>
+            <li><a href="#2-المتطلبات">2. المتطلبات</a></li>
+            <li><a href="#3-التثبيت">3. التثبيت</a></li>
+            <li><a href="#4-الأوامر-واختصارات-لوحة-المفاتيح">4. الأوامر واختصارات لوحة المفاتيح</a></li>
+            <li><a href="#5-الاستخدام-خطوة-بخطوة">5. الاستخدام خطوة بخطوة</a></li>
+            <li><a href="#6-الإعدادات">6. الإعدادات</a></li>
+            <li><a href="#7-الخصوصية">7. الخصوصية</a></li>
+            <li><a href="#8-استكشاف-الأخطاء-وإصلاحها">8. استكشاف الأخطاء وإصلاحها</a></li>
+            <li><a href="#9-سجل-الإصدارات">9. سجل الإصدارات</a></li>
+            <li><a href="#10-الترخيص">10. الترخيص</a></li>
+            <li><a href="#11-الحقوق">11. الحقوق</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content" role="main">
+
+<p><strong>الإصدار 1.0.0</strong> · المؤلف: <strong>Melhym Quemel</strong> — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a> · <a href="https://github.com/mpquemel/lattes2orcid">صفحة المشروع</a></p>
+<h2 id="1-الوصف">1. الوصف</h2>
+<p>يقوم <strong>Lattes2Orcid</strong> (<code>lattes2orcid</code>) بتحويل ملف XML الخاص بـ <strong>Lattes Curriculum</strong> (CNPq، البرازيل) إلى ثلاثة ملفات تساعد في استيراد بيانات الباحث إلى <strong>ORCID</strong>:</p>
+<ol>
+<li><strong>BibTeX (<code>.bib</code>) يتضمن المنشورات</strong> — للاستيراد في قسم <strong>Works</strong> في ORCID (Works → Add → Add BibTeX). يقتصر هذا الملف على الإنتاج الببليوغرافي فقط.</li>
+<li><strong>XML بصيغة ORCID 3.0</strong> يتضمن التعليم الأكاديمي والخبرة المهنية — للاستخدام مع ORCID API أو كمرجع منظم.</li>
+<li><strong>دليل HTML مُيسَّر</strong> — يتضمن بيانات Education و Employment جاهزة للإدخال اليدوي في ORCID، ضمن بنية عناوين يقرؤها NVDA باستخدام المفتاحين <strong>H</strong> و <strong>K</strong> ومفاتيح الأسهم.</li>
+</ol>
+<p>الهدف الرئيسي هو فصل <strong>المنشورات</strong> عن <strong>الانتماءات المؤسسية</strong>، لتجنب المشكلة الشائعة المتمثلة في ظهور إدخالات Lattes كـ &quot;أعمال أخرى&quot; في ORCID.</p>
+<h2 id="2-المتطلبات">2. المتطلبات</h2>
+<ul>
+<li><strong>NVDA 2026.1 أو أحدث</strong> (Python 3.13، 64-bit).</li>
+<li><strong>Windows 10 أو أحدث</strong>.</li>
+<li><strong>ملف XML المُصدَّر من Lattes Curriculum الخاص بك</strong> (يُنزَّل من منصة Lattes التابعة لـ CNPq).</li>
+<li>إذن الكتابة في المجلد الذي يوجد فيه ملف XML (تُنشأ الملفات الثلاثة بجواره).</li>
+<li><strong>لا حاجة للاتصال بالإنترنت.</strong></li>
+</ul>
+<h2 id="3-التثبيت">3. التثبيت</h2>
+<ol>
+<li>نزّل حزمة <code>lattes2orcid-1.0.0.nvda-addon</code>.</li>
+<li>افتح الملف مباشرةً، أو انتقل إلى <strong>قائمة NVDA → أدوات → متجر الإضافات → التثبيت من مصدر خارجي</strong> واختر الملف الذي نزّلته.</li>
+<li>أكّد رسالة التثبيت وأعد تشغيل NVDA عند الطلب.</li>
+<li>اضغط على <strong>NVDA+Shift+Alt+L</strong> للبدء.</li>
+</ol>
+<p>لإزالة الإضافة لاحقًا: <strong>قائمة NVDA → أدوات → متجر الإضافات → الإضافات المثبتة → Lattes2Orcid → إزالة</strong>.</p>
+<h2 id="4-الأوامر-واختصارات-لوحة-المفاتيح">4. الأوامر واختصارات لوحة المفاتيح</h2>
+<table>
+<thead>
+<tr>
+<th>الاختصار</th>
+<th>الفئة</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVDA+Shift+Alt+L</strong></td>
+<td>Lattes2Orcid</td>
+<td>يفتح مربع اختيار الملف لتحديد ملف XML الخاص بـ Lattes.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>ملاحظة.</strong> في الإصدارات السابقة كان الاختصار هو <strong>NVDA+L</strong>، وهو في تخطيط لوحة مفاتيح NVDA <em>Laptop</em> الأمر الأصلي لقراءة السطر الحالي. تم تغيير الاختصار إلى <strong>NVDA+Shift+Alt+L</strong> لتجنب هذا التعارض. يمكنك تعيين أي إيماءة أخرى من خلال <strong>قائمة NVDA → تفضيلات → إيماءات الإدخال → Lattes2Orcid</strong>.</p>
+</blockquote>
+<h2 id="5-الاستخدام-خطوة-بخطوة">5. الاستخدام خطوة بخطوة</h2>
+<ol>
+<li>صدّر ملف XML الخاص بـ Lattes Curriculum من منصة Lattes التابعة لـ CNPq واحفظه على جهازك (على سبيل المثال <code>4629884576807167.xml</code>).</li>
+<li>اضغط على <strong>NVDA+Shift+Alt+L</strong>. سيُفتح مربع حوار اختيار الملف.</li>
+<li>اختر ملف XML واضغط على <strong>Enter</strong>.</li>
+<li>تعلن الإضافة <code>جارٍ تحويل Lattes إلى ORCID...</code> وتعمل في الخلفية.</li>
+<li>عند الانتهاء، تُنشأ ثلاثة ملفات <strong>في نفس المجلد الذي يحتوي على ملف XML</strong>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>المحتوى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;الاسم&gt;_publicacoes.bib</code></td>
+<td>ملف BibTeX يحتوي على المنشورات (للاستيراد في ORCID Works)</td>
+</tr>
+<tr>
+<td><code>&lt;الاسم&gt;_orcid_afiliacoes.xml</code></td>
+<td>ملف XML بصيغة ORCID 3.0 يحتوي على Education و Employment</td>
+</tr>
+<tr>
+<td><code>&lt;الاسم&gt;_guia_orcid.html</code></td>
+<td>دليل HTML مُيسَّر للتعبئة اليدوية</td>
+</tr>
+</tbody>
+</table>
+<ol start="6">
+<li>يعلن NVDA <code>اكتمل: N منشورًا، M انتماءً.</code> ويعرض تقريرًا يتضمن عدد الإدخالات ومسار كل ملف، ويسأل عما إذا كنت تريد فتح المجلد. اختر <strong>نعم</strong> لفتحه في مستكشف Windows.</li>
+</ol>
+<h3 id="51-مثال-بسيرة-ذاتية-حقيقية">5.1 مثال بسيرة ذاتية حقيقية</h3>
+<p>باستخدام ملف XML <code>4629884576807167.xml</code> (7 منشورات، و 6 إدخالات تعليم، و 8 إدخالات عمل)، تنشئ الإضافة:</p>
+<ul>
+<li><code>4629884576807167_publicacoes.bib</code> — 7 إدخالات BibTeX (<code>@article</code>، <code>@inproceedings</code>، <code>@incollection</code>، <code>@mastersthesis</code>...)؛</li>
+<li><code>4629884576807167_orcid_afiliacoes.xml</code> — 6 إدخالات تعليم و 8 إدخالات عمل؛</li>
+<li><code>4629884576807167_guia_orcid.html</code> — الدليل الذي يحتوي على البيانات نفسها.</li>
+</ul>
+<blockquote>
+<p><strong>نصيحة.</strong> يذكر دليل HTML اسم ملف <code>.bib</code> نفسه (على سبيل المثال <code>4629884576807167_publicacoes.bib</code>)، بحيث لا يكون هناك أي شك حول الملف الذي يجب اختياره في ORCID.</p>
+</blockquote>
+<h3 id="52-ما-يتم-تحويله-إلى-bibtex">5.2 ما يتم تحويله إلى BibTeX</h3>
+<table>
+<thead>
+<tr>
+<th>إنتاج Lattes</th>
+<th>نوع BibTeX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>مقال في مجلة علمية</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>ورقة بحثية في فعالية (وقائع مؤتمر)</td>
+<td><code>@inproceedings</code></td>
+</tr>
+<tr>
+<td>فصل في كتاب</td>
+<td><code>@incollection</code></td>
+</tr>
+<tr>
+<td>كتاب</td>
+<td><code>@book</code></td>
+</tr>
+<tr>
+<td>نص في صحيفة أو مجلة</td>
+<td><code>@article</code></td>
+</tr>
+<tr>
+<td>أطروحة دكتوراه / رسالة ماجستير</td>
+<td><code>@phdthesis</code> / <code>@mastersthesis</code></td>
+</tr>
+</tbody>
+</table>
+<p>يحمل كل إدخال العنوان، والسنة، والمؤلفين (مُحوَّلين إلى الصيغة <code>اللقب، الاسم</code>)، واسم المجلة أو الكتاب (journal/booktitle)، والمجلد، والعدد (الجزء أو السلسلة)، والصفحات، و ISSN، و DOI، و URL، والملاحظة (ISBN أو التاريخ أو طبيعة العمل، عند توفرها).</p>
+<blockquote>
+<p><strong>ملاحظة.</strong> يتم تحويل الإنتاج الببليوغرافي فقط. الإنتاج التقني (البرمجيات، براءات الاختراع، المنتجات) غير مشمول في هذا الإصدار.</p>
+</blockquote>
+<h3 id="53-ما-يدرج-في-ملف-xml-الخاص-بـ-orcid-وفي-دليل-html">5.3 ما يُدرج في ملف XML الخاص بـ ORCID وفي دليل HTML</h3>
+<ul>
+<li><strong>Education:</strong> البكالوريوس، التخصص، الماجستير، الدكتوراه، ما بعد الدكتوراه، الماجستير المهني — مع المؤسسة، والبرنامج الدراسي، وسنة البدء والانتهاء (فارغة عندما يكون قيد الدراسة).</li>
+<li><strong>Employment:</strong> المؤسسة والمنصب (تُستخدم حقول التعبئة في Lattes <code>OUTRO-ENQUADRAMENTO-FUNCIONAL-INFORMADO</code>، <code>ENQUADRAMENTO-FUNCIONAL</code>، <code>OUTRO-VINCULO-INFORMADO</code>، <code>TIPO-DE-VINCULO</code> بهذا الترتيب؛ ويتم تجاهل القيم الحارسة في Lattes مثل <code>LIVRE</code>).</li>
+</ul>
+<blockquote>
+<p><strong>ملاحظة.</strong> لا تقبل <strong>واجهة الويب</strong> الخاصة بـ ORCID استيراد ملفات XML لقسمي Education و Employment. استخدم <strong>دليل HTML</strong> لإدخالها يدويًا — يسرد الدليل كل إدخال مع حقول Organization و Department و Degree/Role و Start و End، جاهزة للنسخ واللصق. يُستخدم ملف XML مع ORCID API وكمرجع منظم.</p>
+</blockquote>
+<h2 id="6-الإعدادات">6. الإعدادات</h2>
+<p>لا توجد لوحة إعدادات: لا تحتوي الإضافة على خيارات قابلة للتكوين. يمكن تغيير الاختصار من خلال <strong>قائمة NVDA → تفضيلات → إيماءات الإدخال → Lattes2Orcid</strong>.</p>
+<h2 id="7-الخصوصية">7. الخصوصية</h2>
+<p>تعمل الإضافة دون اتصال بالإنترنت: تقرأ فقط ملف XML الذي اخترته وتكتب الملفات الثلاثة بجواره. لا تتصل بالإنترنت ولا ترسل أي بيانات إلى أي مكان.</p>
+<h2 id="8-استكشاف-الأخطاء-وإصلاحها">8. استكشاف الأخطاء وإصلاحها</h2>
+<ul>
+<li><strong>&quot;حدد ملف XML الخاص بـ Lattes&quot;</strong> — فُتح مربع الحوار فارغًا؛ تأكد من أن ملف XML محفوظ على القرص.</li>
+<li><strong>&quot;لم يتم العثور على أي إدخالات في ملف XML.&quot;</strong> — الملف ليس ملف XML خاصًا بـ Lattes Curriculum أو لا يحتوي على إنتاج ببليوغرافي أو انتماءات؛ تحقّق من عملية التصدير في منصة Lattes.</li>
+<li><strong>&quot;خطأ في التحويل. راجع السجل.&quot;</strong> — ملف XML تالف أو لا يوجد إذن للكتابة في المجلد؛ راجع التفاصيل في سجل NVDA (<strong>قائمة NVDA → أدوات → عرض السجل</strong>).</li>
+<li><strong>&quot;تعذر الكتابة على القرص في هذا الوضع.&quot;</strong> — يعمل NVDA في الوضع الآمن أو لا يستطيع الكتابة بالإعدادات الحالية؛ نفّذ العملية في الجلسة العادية.</li>
+<li><strong>الاختصار لا يستجيب</strong> — تحقّق من الإيماءة في <strong>إيماءات الإدخال</strong> وتأكد من أن الإضافة مُفعَّلة.</li>
+<li><strong>في ORCID تظهر الإدخالات كـ &quot;أعمال أخرى&quot;</strong> — هذا هو السبب الأساسي لإنشاء الإضافة: استورد ملف <code>.bib</code> في قسم <strong>Works</strong> فقط، وأدخل بيانات Education/Employment يدويًا باستخدام دليل HTML.</li>
+</ul>
+<h2 id="9-سجل-الإصدارات">9. سجل الإصدارات</h2>
+<h3 id="100">1.0.0</h3>
+<ul>
+<li>الإصدار الأول.</li>
+<li>يحوّل ملف XML الخاص بـ Lattes إلى BibTeX (المنشورات)، و XML بصيغة ORCID 3.0 (التعليم/العمل)، ودليل HTML مُيسَّر.</li>
+<li>معالجة ISSN و DOI، وتصفية القيم الحارسة في Lattes، ودعم ما بعد الدكتوراه والماجستير المهني.</li>
+<li>ترجمة الواجهة والدليل إلى 17 لغة.</li>
+</ul>
+<h2 id="10-الترخيص">10. الترخيص</h2>
+<p>GPL v2 — نفس ترخيص NVDA.</p>
+<h2 id="11-الحقوق">11. الحقوق</h2>
+<ul>
+<li>المؤلف: Melhym Quemel — <a href="mailto:mpquemel@gmail.com">mpquemel@gmail.com</a></li>
+</ul>
+
+    </main>
+</body>
+</html>
