@@ -1,0 +1,309 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: lattes2orcid 1.0.0\n"
+"Report-Msgid-Bugs-To: mpquemel@gmail.com\n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: Melhym Quemel <mpquemel@gmail.com>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <zh_CN@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: globalPlugins/lattes2orcid/__init__.py:445
+#: globalPlugins/lattes2orcid/__init__.py:496
+msgid "Specialization"
+msgstr "专业进修"
+
+#: globalPlugins/lattes2orcid/__init__.py:996
+msgid ""
+"Converts a Lattes XML curriculum into ORCID files (BibTeX, XML and HTML "
+"guide)."
+msgstr "将 Lattes XML 简历转换为 ORCID 文件（BibTeX、XML 和 HTML 指南）。"
+
+#: globalPlugins/lattes2orcid/__init__.py:997
+msgid "Lattes2Orcid"
+msgstr "Lattes2Orcid"
+
+#: globalPlugins/lattes2orcid/__init__.py:1029
+msgid "Converting Lattes to ORCID..."
+msgstr "正在将 Lattes 转换为 ORCID..."
+
+#: globalPlugins/lattes2orcid/__init__.py:442
+msgid "Undergraduate"
+msgstr "本科"
+
+#: globalPlugins/lattes2orcid/__init__.py:448
+msgid "Master"
+msgstr "硕士"
+
+#: globalPlugins/lattes2orcid/__init__.py:451
+msgid "Doctorate"
+msgstr "博士"
+
+#: globalPlugins/lattes2orcid/__init__.py:454
+msgid "Postdoctoral"
+msgstr "博士后"
+
+#: globalPlugins/lattes2orcid/__init__.py:457
+msgid "Professional Master"
+msgstr "专业硕士"
+
+#: globalPlugins/lattes2orcid/__init__.py:1006
+#: globalPlugins/lattes2orcid/__init__.py:1027
+msgid "Cannot write to disk in this mode."
+msgstr "在此模式下无法写入磁盘。"
+
+#: globalPlugins/lattes2orcid/__init__.py:1060
+#, python-brace-format
+msgid ""
+"Lattes2Orcid completed successfully!\n"
+"\n"
+"Publications (BibTeX): {n_pubs} entries\n"
+"  File: {bib_path}\n"
+"  Import in ORCID: Works -> Add -> Add BibTeX\n"
+"\n"
+"Affiliations (ORCID XML): {n_affil} entries\n"
+"  Educations: {edu}\n"
+"  Employments: {emp}\n"
+"  File: {xml_out}\n"
+"\n"
+"HTML guide: {html_path}\n"
+"\n"
+"Do you want to open the folder with the files?"
+msgstr ""
+"Lattes2Orcid 转换成功！\n"
+"\n"
+"出版物（BibTeX）：{n_pubs} 条\n"
+"  文件：{bib_path}\n"
+"  在 ORCID 中导入：Works -> Add -> Add BibTeX\n"
+"\n"
+"机构关联（ORCID XML）：{n_affil} 条\n"
+"  教育经历：{edu}\n"
+"  工作经历：{emp}\n"
+"  文件：{xml_out}\n"
+"\n"
+"HTML 指南：{html_path}\n"
+"\n"
+"是否要打开包含这些文件的文件夹？"
+
+#: globalPlugins/lattes2orcid/__init__.py:470
+#, python-brace-format
+msgid "{level} in {course}"
+msgstr "{level}（{course}）"
+
+#: globalPlugins/lattes2orcid/__init__.py:496
+#, python-brace-format
+msgid "Specialization in {course}"
+msgstr "专业进修（{course}）"
+
+#: globalPlugins/lattes2orcid/__init__.py:530
+msgid "Institutional affiliation"
+msgstr "机构关联"
+
+#: globalPlugins/lattes2orcid/__init__.py:881
+#: globalPlugins/lattes2orcid/__init__.py:895
+msgid "ORCID guide - Lattes data"
+msgstr "ORCID 指南 - Lattes 数据"
+
+#: globalPlugins/lattes2orcid/__init__.py:903
+msgid "Instructions"
+msgstr "使用说明"
+
+#: globalPlugins/lattes2orcid/__init__.py:904
+msgid ""
+"This guide contains the education and employment data extracted from "
+"Lattes."
+msgstr "本指南包含从 Lattes 提取的教育经历和工作经历数据。"
+
+#: globalPlugins/lattes2orcid/__init__.py:905
+msgid ""
+"Use this data to manually fill the Education and Employment sections in "
+"ORCID."
+msgstr "请使用这些数据在 ORCID 中手动填写教育经历和工作经历部分。"
+
+#: globalPlugins/lattes2orcid/__init__.py:1014
+msgid "Select the Lattes XML file"
+msgstr "选择 Lattes XML 文件"
+
+#: globalPlugins/lattes2orcid/__init__.py:1036
+msgid "No entries found in the XML."
+msgstr "在 XML 中未找到任何条目。"
+
+#: globalPlugins/lattes2orcid/__init__.py:1056
+msgid "Conversion error. Check the log."
+msgstr "转换出错。请检查日志。"
+
+#: globalPlugins/lattes2orcid/__init__.py:1100
+#, python-brace-format
+msgid "Completed: {n_pubs} publications, {n_affil} affiliations."
+msgstr "已完成：{n_pubs} 篇出版物，{n_affil} 项机构关联。"
+
+#: globalPlugins/lattes2orcid/__init__.py:477
+#: globalPlugins/lattes2orcid/__init__.py:499
+#: globalPlugins/lattes2orcid/__init__.py:533
+msgid "Institution not informed"
+msgstr "未提供机构"
+
+#: globalPlugins/lattes2orcid/__init__.py:897
+msgid "Researcher:"
+msgstr "研究人员："
+
+#: globalPlugins/lattes2orcid/__init__.py:899
+msgid "ORCID:"
+msgstr "ORCID："
+
+#: globalPlugins/lattes2orcid/__init__.py:912
+msgid "Education and Qualifications"
+msgstr "教育经历与资格"
+
+#: globalPlugins/lattes2orcid/__init__.py:913
+msgid "For each entry below, go to ORCID -> Education -> Add manually."
+msgstr "对于以下每条记录，请前往 ORCID -> Education -> Add manually。"
+
+#: globalPlugins/lattes2orcid/__init__.py:933
+msgid "Employment"
+msgstr "工作经历"
+
+#: globalPlugins/lattes2orcid/__init__.py:934
+msgid "For each entry below, go to ORCID -> Employment -> Add manually."
+msgstr "对于以下每条记录，请前往 ORCID -> Employment -> Add manually。"
+
+#: globalPlugins/lattes2orcid/__init__.py:952
+msgid "Publications (import via BibTeX)"
+msgstr "出版物（通过 BibTeX 导入）"
+
+#: globalPlugins/lattes2orcid/__init__.py:971
+msgid "Warnings"
+msgstr "警告"
+
+#: globalPlugins/lattes2orcid/__init__.py:1015
+msgid "Lattes XML (*.xml)|*.xml"
+msgstr "Lattes XML (*.xml)|*.xml"
+
+#: globalPlugins/lattes2orcid/__init__.py:1084
+#: globalPlugins/lattes2orcid/__init__.py:1090
+msgid "Lattes2Orcid - Report"
+msgstr "Lattes2Orcid - 报告"
+
+#: globalPlugins/lattes2orcid/__init__.py:394
+#, python-brace-format
+msgid "XML error: {error}"
+msgstr "XML 错误：{error}"
+
+#: globalPlugins/lattes2orcid/__init__.py:588
+#: globalPlugins/lattes2orcid/__init__.py:626
+#: globalPlugins/lattes2orcid/__init__.py:667
+#: globalPlugins/lattes2orcid/__init__.py:703
+#: globalPlugins/lattes2orcid/__init__.py:738
+#: globalPlugins/lattes2orcid/__init__.py:780
+msgid "No title"
+msgstr "无标题"
+
+#: globalPlugins/lattes2orcid/__init__.py:906
+#, python-brace-format
+msgid "The file {bib} contains only publications for BibTeX import."
+msgstr "文件 {bib} 仅包含用于 BibTeX 导入的出版物。"
+
+#: globalPlugins/lattes2orcid/__init__.py:907
+#, python-brace-format
+msgid "In ORCID: Works -> Add -> Add BibTeX -> select {bib}"
+msgstr "在 ORCID 中：Works -> Add -> Add BibTeX -> 选择 {bib}"
+
+#: globalPlugins/lattes2orcid/__init__.py:958
+msgid "Type:"
+msgstr "类型："
+
+#: globalPlugins/lattes2orcid/__init__.py:918
+#: globalPlugins/lattes2orcid/__init__.py:939
+msgid "Organization:"
+msgstr "机构："
+
+#: globalPlugins/lattes2orcid/__init__.py:920
+msgid "Department:"
+msgstr "部门："
+
+#: globalPlugins/lattes2orcid/__init__.py:922
+msgid "Degree/Role:"
+msgstr "学位/职务："
+
+#: globalPlugins/lattes2orcid/__init__.py:924
+#: globalPlugins/lattes2orcid/__init__.py:943
+msgid "Start:"
+msgstr "开始："
+
+#: globalPlugins/lattes2orcid/__init__.py:926
+#: globalPlugins/lattes2orcid/__init__.py:928
+#: globalPlugins/lattes2orcid/__init__.py:945
+#: globalPlugins/lattes2orcid/__init__.py:947
+msgid "End:"
+msgstr "结束："
+
+#: globalPlugins/lattes2orcid/__init__.py:928
+msgid "(in progress)"
+msgstr "（进行中）"
+
+#: globalPlugins/lattes2orcid/__init__.py:941
+msgid "Role:"
+msgstr "职务："
+
+#: globalPlugins/lattes2orcid/__init__.py:947
+msgid "(current)"
+msgstr "（当前）"
+
+#: globalPlugins/lattes2orcid/__init__.py:953
+#, python-brace-format
+msgid "Total: {n} publications."
+msgstr "总计：{n} 篇出版物。"
+
+#: globalPlugins/lattes2orcid/__init__.py:954
+#, python-brace-format
+msgid "Import the file {bib} in ORCID via Works -> Add BibTeX."
+msgstr "在 ORCID 中通过 Works -> Add BibTeX 导入文件 {bib}。"
+
+#: globalPlugins/lattes2orcid/__init__.py:960
+msgid "Year:"
+msgstr "年份："
+
+#: globalPlugins/lattes2orcid/__init__.py:962
+msgid "Journal:"
+msgstr "期刊："
+
+#: globalPlugins/lattes2orcid/__init__.py:964
+msgid "DOI:"
+msgstr "DOI："
+
+#: globalPlugins/lattes2orcid/__init__.py:966
+msgid "Authors:"
+msgstr "作者："
+
+#: globalPlugins/lattes2orcid/__init__.py:408
+#, python-brace-format
+msgid "Encoding fallback error: {error}"
+msgstr "编码回退错误：{error}"
+
+#: globalPlugins/lattes2orcid/__init__.py:710
+#, python-brace-format
+msgid "ISBN: {isbn}"
+msgstr "ISBN：{isbn}"
+
+#: globalPlugins/lattes2orcid/__init__.py:743
+#, python-brace-format
+msgid "Date: {date}"
+msgstr "日期：{date}"
+
+#: globalPlugins/lattes2orcid/__init__.py:786
+#, python-brace-format
+msgid "Nature: {nature}"
+msgstr "性质：{nature}"
+
+#: globalPlugins/lattes2orcid/__init__.py:916
+#: globalPlugins/lattes2orcid/__init__.py:937
+#, python-brace-format
+msgid "Entry {n}: {title}"
+msgstr "条目 {n}：{title}"
+
