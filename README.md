@@ -17,7 +17,7 @@ An NVDA add-on that converts a **Lattes Curriculum XML** (CNPq, Brazil) into thr
 1. Download `lattes2orcid-1.0.0.nvda-addon` from the [Releases](../../releases) page.
 2. Open the file, or use **NVDA menu → Tools → Add-on Store → Install from external source**.
 3. Restart NVDA when asked.
-4. Press **NVDA+Shift+Alt+L** and choose the Lattes XML.
+4. Press **NVDA+Ctrl+Shift+L** and choose the Lattes XML.
 
 ## Documentation
 

@@ -25,7 +25,7 @@ The main goal is to separate **publications** from **affiliations**, avoiding th
 1. Download the `lattes2orcid-1.0.0.nvda-addon` package.
 2. Open the file directly, or go to **NVDA menu → Tools → Add-on Store → Install from external source** and select the downloaded file.
 3. Confirm the installation prompt and restart NVDA when asked.
-4. Press **NVDA+Shift+Alt+L** to start.
+4. Press **NVDA+Ctrl+Shift+L** to start.
 
 To remove it later: **NVDA menu → Tools → Add-on Store → Installed add-ons → Lattes2Orcid → Remove**.
 
@@ -33,14 +33,13 @@ To remove it later: **NVDA menu → Tools → Add-on Store → Installed add-ons
 
 | Shortcut | Category | Action |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | Opens the file selector to choose the Lattes XML. |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | Opens the file selector to choose the Lattes XML. |
 
-> **Note.** In older versions the shortcut was **NVDA+L**, which on the NVDA *Laptop* keyboard layout is the native command to read the current line. The shortcut was changed to **NVDA+Shift+Alt+L** to avoid this conflict. You can set any other gesture in **NVDA menu → Preferences → Input Gestures → Lattes2Orcid**.
 
 ## 5. Step-by-step usage
 
 1. Export the XML of your Lattes Curriculum from the CNPq Lattes platform and save it on your computer (for example `4629884576807167.xml`).
-2. Press **NVDA+Shift+Alt+L**. The file selection dialog opens.
+2. Press **NVDA+Ctrl+Shift+L**. The file selection dialog opens.
 3. Choose the XML file and press **Enter**.
 4. The add-on announces `Converting Lattes to ORCID...` and works in the background.
 5. When it finishes, three files are created **in the same folder as the XML**:

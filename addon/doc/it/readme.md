@@ -25,7 +25,7 @@ L'obiettivo principale è separare le **pubblicazioni** dalle **affiliazioni**, 
 1. Scarica il pacchetto `lattes2orcid-1.0.0.nvda-addon`.
 2. Apri direttamente il file, oppure vai in **Menu NVDA → Strumenti → Store dei componenti aggiuntivi → Installa da sorgente esterna** e seleziona il file scaricato.
 3. Conferma la richiesta di installazione e riavvia NVDA quando richiesto.
-4. Premi **NVDA+Shift+Alt+L** per iniziare.
+4. Premi **NVDA+Ctrl+Shift+L** per iniziare.
 
 Per rimuoverlo in seguito: **Menu NVDA → Strumenti → Store dei componenti aggiuntivi → Componenti aggiuntivi installati → Lattes2Orcid → Rimuovi**.
 
@@ -33,14 +33,13 @@ Per rimuoverlo in seguito: **Menu NVDA → Strumenti → Store dei componenti ag
 
 | Scorciatoia | Categoria | Azione |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | Apre il selettore di file per scegliere l'XML di Lattes. |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | Apre il selettore di file per scegliere l'XML di Lattes. |
 
-> **Nota.** Nelle versioni precedenti la scorciatoia era **NVDA+L**, che nel layout di tastiera *Laptop* di NVDA è il comando nativo per leggere la riga corrente. La scorciatoia è stata cambiata in **NVDA+Shift+Alt+L** per evitare questo conflitto. Puoi impostare qualsiasi altro gesto in **Menu NVDA → Preferenze → Gesti di immissione → Lattes2Orcid**.
 
 ## 5. Utilizzo passo dopo passo
 
 1. Esporta il file XML del tuo Curriculum Lattes dalla piattaforma Lattes del CNPq e salvalo sul computer (per esempio `4629884576807167.xml`).
-2. Premi **NVDA+Shift+Alt+L**. Si apre la finestra di selezione del file.
+2. Premi **NVDA+Ctrl+Shift+L**. Si apre la finestra di selezione del file.
 3. Scegli il file XML e premi **Enter**.
 4. Il componente aggiuntivo annuncia `Conversione da Lattes a ORCID in corso...` e lavora in background.
 5. Al termine, vengono creati tre file **nella stessa cartella dell'XML**:

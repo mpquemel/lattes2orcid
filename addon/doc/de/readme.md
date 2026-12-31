@@ -25,7 +25,7 @@ Das Hauptziel besteht darin, **Publikationen** von **Zugehörigkeiten** zu trenn
 1. Laden Sie das Paket `lattes2orcid-1.0.0.nvda-addon` herunter.
 2. Öffnen Sie die Datei direkt oder gehen Sie zu **NVDA-Menü → Extras → Add-on-Store → Aus externer Quelle installieren** und wählen Sie die heruntergeladene Datei aus.
 3. Bestätigen Sie die Installationsabfrage und starten Sie NVDA neu, wenn Sie dazu aufgefordert werden.
-4. Drücken Sie **NVDA+Shift+Alt+L**, um zu starten.
+4. Drücken Sie **NVDA+Ctrl+Shift+L**, um zu starten.
 
 Um das Add-on später zu entfernen: **NVDA-Menü → Extras → Add-on-Store → Installierte Add-ons → Lattes2Orcid → Entfernen**.
 
@@ -33,14 +33,13 @@ Um das Add-on später zu entfernen: **NVDA-Menü → Extras → Add-on-Store →
 
 | Tastenkombination | Kategorie | Aktion |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | Öffnet die Dateiauswahl zur Auswahl der Lattes-XML-Datei. |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | Öffnet die Dateiauswahl zur Auswahl der Lattes-XML-Datei. |
 
-> **Hinweis.** In älteren Versionen war die Tastenkombination **NVDA+L**, die im NVDA-Tastaturlayout *Laptop* der native Befehl zum Vorlesen der aktuellen Zeile ist. Die Tastenkombination wurde auf **NVDA+Shift+Alt+L** geändert, um diesen Konflikt zu vermeiden. Sie können einen beliebigen anderen Befehl unter **NVDA-Menü → Einstellungen → Tastenbefehle → Lattes2Orcid** festlegen.
 
 ## 5. Schritt-für-Schritt-Anleitung
 
 1. Exportieren Sie die XML-Datei Ihres Lattes Curriculum von der CNPq-Lattes-Plattform und speichern Sie sie auf Ihrem Computer (zum Beispiel `4629884576807167.xml`).
-2. Drücken Sie **NVDA+Shift+Alt+L**. Der Dateiauswahldialog öffnet sich.
+2. Drücken Sie **NVDA+Ctrl+Shift+L**. Der Dateiauswahldialog öffnet sich.
 3. Wählen Sie die XML-Datei aus und drücken Sie **Enter**.
 4. Das Add-on meldet `Lattes wird in ORCID konvertiert...` und arbeitet im Hintergrund.
 5. Nach Abschluss werden drei Dateien **im selben Ordner wie die XML-Datei** erstellt:

@@ -25,7 +25,7 @@
 1. 下載 `lattes2orcid-1.0.0.nvda-addon` 安裝套件。
 2. 直接開啟該檔案，或前往 **NVDA 功能表 → 工具 → 附加元件商店 → 從外部來源安裝**，並選取剛下載的檔案。
 3. 確認安裝提示，並在系統詢問時重新啟動 NVDA。
-4. 按下 **NVDA+Shift+Alt+L** 即可開始使用。
+4. 按下 **NVDA+Ctrl+Shift+L** 即可開始使用。
 
 若日後要移除：**NVDA 功能表 → 工具 → 附加元件商店 → 已安裝的附加元件 → Lattes2Orcid → 移除**。
 
@@ -33,14 +33,13 @@
 
 | 快速鍵 | 類別 | 動作 |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | 開啟檔案選擇視窗，以選取 Lattes XML 檔案。 |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | 開啟檔案選擇視窗，以選取 Lattes XML 檔案。 |
 
-> **備註：** 在舊版本中，快速鍵為 **NVDA+L**，但該按鍵在 NVDA *Laptop* 鍵盤配置中是朗讀目前行的內建指令。為避免衝突，快速鍵已變更為 **NVDA+Shift+Alt+L**。您可以在 **NVDA 功能表 → 偏好設定 → 輸入手勢 → Lattes2Orcid** 中自訂其他手勢。
 
 ## 5. 逐步使用說明
 
 1. 從 CNPq Lattes 平台匯出您的 Lattes Curriculum XML 檔案並儲存到電腦中（例如 `4629884576807167.xml`）。
-2. 按下 **NVDA+Shift+Alt+L**。此時會開啟檔案選擇對話方塊。
+2. 按下 **NVDA+Ctrl+Shift+L**。此時會開啟檔案選擇對話方塊。
 3. 選取該 XML 檔案並按下 **Enter**。
 4. 附加元件會報讀 `正在將 Lattes 轉換為 ORCID...` 並在背景執行轉換。
 5. 完成後，會在 **XML 檔案所在的相同資料夾**中建立三個檔案：

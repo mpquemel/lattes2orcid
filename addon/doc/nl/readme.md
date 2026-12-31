@@ -25,7 +25,7 @@ Het hoofddoel is om **publicaties** te scheiden van **affiliaties**, waarmee het
 1. Download het pakket `lattes2orcid-1.0.0.nvda-addon`.
 2. Open het bestand rechtstreeks of ga naar **NVDA-menu → Extra → Add-on Store → Installeren vanaf externe bron** en selecteer het gedownloade bestand.
 3. Bevestig de installatievraag en herstart NVDA wanneer daarom wordt gevraagd.
-4. Druk op **NVDA+Shift+Alt+L** om te starten.
+4. Druk op **NVDA+Ctrl+Shift+L** om te starten.
 
 Om de add-on later te verwijderen: **NVDA-menu → Extra → Add-on Store → Geïnstalleerde add-ons → Lattes2Orcid → Verwijderen**.
 
@@ -33,14 +33,13 @@ Om de add-on later te verwijderen: **NVDA-menu → Extra → Add-on Store → Ge
 
 | Sneltoets | Categorie | Actie |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | Opent de bestandsselectie om het Lattes XML-bestand te kiezen. |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | Opent de bestandsselectie om het Lattes XML-bestand te kiezen. |
 
-> **Opmerking.** In oudere versies was de sneltoets **NVDA+L**, wat bij de *Laptop*-toetsenbordindeling van NVDA de standaardopdracht is om de huidige regel voor te lezen. De sneltoets is gewijzigd naar **NVDA+Shift+Alt+L** om dit conflict te vermijden. U kunt elke andere invoerhandeling instellen via **NVDA-menu → Opties → Invoerhandelingen → Lattes2Orcid**.
 
 ## 5. Stapsgewijs gebruik
 
 1. Exporteer de XML van uw Lattes Curriculum vanaf het CNPq Lattes-platform en sla deze op uw computer op (bijvoorbeeld `4629884576807167.xml`).
-2. Druk op **NVDA+Shift+Alt+L**. Het dialoogvenster voor bestandsselectie wordt geopend.
+2. Druk op **NVDA+Ctrl+Shift+L**. Het dialoogvenster voor bestandsselectie wordt geopend.
 3. Kies het XML-bestand en druk op **Enter**.
 4. De add-on meldt `Lattes wordt geconverteerd naar ORCID...` en werkt op de achtergrond.
 5. Wanneer de conversie klaar is, worden er drie bestanden aangemaakt **in dezelfde map als het XML-bestand**:

@@ -25,7 +25,7 @@ L'objectif principal est de séparer les **publications** des **affiliations**, 
 1. Téléchargez le paquet `lattes2orcid-1.0.0.nvda-addon`.
 2. Ouvrez le fichier directement, ou accédez à **Menu NVDA → Outils → Boutique de modules complémentaires → Installer depuis une source externe** et sélectionnez le fichier téléchargé.
 3. Confirmez la demande d'installation et redémarrez NVDA lorsqu'il vous y invite.
-4. Appuyez sur **NVDA+Shift+Alt+L** pour commencer.
+4. Appuyez sur **NVDA+Ctrl+Shift+L** pour commencer.
 
 Pour le supprimer ultérieurement : **Menu NVDA → Outils → Boutique de modules complémentaires → Modules complémentaires installés → Lattes2Orcid → Supprimer**.
 
@@ -33,14 +33,13 @@ Pour le supprimer ultérieurement : **Menu NVDA → Outils → Boutique de modul
 
 | Raccourci | Catégorie | Action |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | Ouvre le sélecteur de fichiers pour choisir le XML Lattes. |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | Ouvre le sélecteur de fichiers pour choisir le XML Lattes. |
 
-> **Note.** Dans les versions précédentes, le raccourci était **NVDA+L**, qui, dans la disposition de clavier *Laptop* de NVDA, est la commande native permettant de lire la ligne courante. Le raccourci a été modifié en **NVDA+Shift+Alt+L** afin d'éviter ce conflit. Vous pouvez définir tout autre geste dans **Menu NVDA → Préférences → Gestes de commande → Lattes2Orcid**.
 
 ## 5. Utilisation étape par étape
 
 1. Exportez le fichier XML de votre Curriculum Lattes depuis la plateforme Lattes du CNPq et enregistrez-le sur votre ordinateur (par exemple `4629884576807167.xml`).
-2. Appuyez sur **NVDA+Shift+Alt+L**. La boîte de dialogue de sélection de fichier s'ouvre.
+2. Appuyez sur **NVDA+Ctrl+Shift+L**. La boîte de dialogue de sélection de fichier s'ouvre.
 3. Choisissez le fichier XML et appuyez sur **Enter**.
 4. Le module complémentaire annonce `Conversion de Lattes vers ORCID...` et s'exécute en arrière-plan.
 5. Une fois l'opération terminée, trois fichiers sont créés **dans le même dossier que le XML** :

@@ -25,7 +25,7 @@ Huvudsyftet är att skilja **publikationer** från **anknytningar**, så att man
 1. Ladda ner paketet `lattes2orcid-1.0.0.nvda-addon`.
 2. Öppna filen direkt, eller gå till **NVDA-menyn → Verktyg → Tilläggsbutik → Installera från extern källa** och välj den nedladdade filen.
 3. Bekräfta installationsdialogen och starta om NVDA när du uppmanas till det.
-4. Tryck **NVDA+Shift+Alt+L** för att starta.
+4. Tryck **NVDA+Ctrl+Shift+L** för att starta.
 
 För att ta bort tillägget senare: **NVDA-menyn → Verktyg → Tilläggsbutik → Installerade tillägg → Lattes2Orcid → Ta bort**.
 
@@ -33,14 +33,13 @@ För att ta bort tillägget senare: **NVDA-menyn → Verktyg → Tilläggsbutik 
 
 | Kortkommando | Kategori | Åtgärd |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | Öppnar filväljaren för att välja XML-filen från Lattes. |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | Öppnar filväljaren för att välja XML-filen från Lattes. |
 
-> **Obs.** I äldre versioner var kortkommandot **NVDA+L**, som i NVDA:s tangentbordslayout *Laptop* är det inbyggda kommandot för att läsa aktuell rad. Kortkommandot ändrades till **NVDA+Shift+Alt+L** för att undvika denna konflikt. Du kan ange en annan gest under **NVDA-menyn → Inställningar → Inmatningsgester → Lattes2Orcid**.
 
 ## 5. Steg-för-steg-användning
 
 1. Exportera XML-filen för ditt Lattes Curriculum från CNPq:s Lattes-plattform och spara den på datorn (till exempel `4629884576807167.xml`).
-2. Tryck **NVDA+Shift+Alt+L**. Filväljardialogen öppnas.
+2. Tryck **NVDA+Ctrl+Shift+L**. Filväljardialogen öppnas.
 3. Välj XML-filen och tryck **Enter**.
 4. Tillägget läser upp `Konverterar Lattes till ORCID...` och arbetar i bakgrunden.
 5. När konverteringen är klar skapas tre filer **i samma mapp som XML-filen**:

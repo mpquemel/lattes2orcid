@@ -25,7 +25,7 @@ Temel amaç, **yayınları** **kurumsal bağlantılardan** ayırarak Lattes kay�
 1. `lattes2orcid-1.0.0.nvda-addon` paketini indirin.
 2. Dosyayı doğrudan açın veya **NVDA menüsü → Araçlar → Eklenti Mağazası → Harici kaynaktan yükle** yolunu izleyip indirdiğiniz dosyayı seçin.
 3. Kurulum onayını kabul edin ve istendiğinde NVDA'yı yeniden başlatın.
-4. Başlatmak için **NVDA+Shift+Alt+L** tuşlarına basın.
+4. Başlatmak için **NVDA+Ctrl+Shift+L** tuşlarına basın.
 
 Daha sonra kaldırmak için: **NVDA menüsü → Araçlar → Eklenti Mağazası → Yüklü eklentiler → Lattes2Orcid → Kaldır**.
 
@@ -33,14 +33,13 @@ Daha sonra kaldırmak için: **NVDA menüsü → Araçlar → Eklenti Mağazası
 
 | Kısayol | Kategori | Eylem |
 |---|---|---|
-| **NVDA+Shift+Alt+L** | Lattes2Orcid | Lattes XML dosyasını seçmek için dosya seçiciyi açar. |
+| **NVDA+Ctrl+Shift+L** | Lattes2Orcid | Lattes XML dosyasını seçmek için dosya seçiciyi açar. |
 
-> **Not.** Eski sürümlerde kısayol **NVDA+L** idi; ancak bu kısayol NVDA *Laptop* klavye düzeninde geçerli satırı okuma yerleşik komutudur. Bu çakışmayı önlemek için kısayol **NVDA+Shift+Alt+L** olarak değiştirildi. **NVDA menüsü → Tercihler → Girdi Hareketleri → Lattes2Orcid** yolundan başka bir hareket atayabilirsiniz.
 
 ## 5. Adım adım kullanım
 
 1. CNPq Lattes platformundan Lattes Curriculum XML dosyanızı dışa aktarın ve bilgisayarınıza kaydedin (örneğin `4629884576807167.xml`).
-2. **NVDA+Shift+Alt+L** tuşlarına basın. Dosya seçim iletişim kutusu açılır.
+2. **NVDA+Ctrl+Shift+L** tuşlarına basın. Dosya seçim iletişim kutusu açılır.
 3. XML dosyasını seçin ve **Enter** tuşuna basın.
 4. Eklenti `Lattes, ORCID'e dönüştürülüyor...` duyurusunu yapar ve arka planda çalışır.
 5. İşlem tamamlandığında, **XML ile aynı klasörde** üç dosya oluşturulur:

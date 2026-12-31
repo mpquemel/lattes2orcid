@@ -1003,7 +1003,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     @scriptHandler.script(
         description=_("Converts a Lattes XML curriculum into ORCID files (BibTeX, XML and HTML guide)."),
         category=_("Lattes2Orcid"),
-        gestures=["kb:nvda+shift+alt+l"],
+        gestures=["kb:nvda+ctrl+shift+l"],
         speakOnDemand=True,
     )
     def script_openLattesConverter(self, gesture):
